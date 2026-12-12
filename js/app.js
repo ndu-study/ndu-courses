@@ -281,7 +281,9 @@
   var ON = !!(cfg.SUPABASE_URL && cfg.SUPABASE_ANON_KEY); // accounts are switched on
   var sb = null, libP = null;
   function client() {
-    if (!sb && ON && window.supabase) sb = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY, { auth: { persistSession: true, autoRefreshToken: true } });
+    // A read of your progress is tried once and given up after 10 s: no page waits for it (see the progress store),
+    // and the library's own repeats (after 1, 2 and 4 s) only kept a failed read going.
+    if (!sb && ON && window.supabase) sb = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY, { auth: { persistSession: true, autoRefreshToken: true }, db: { retry: false, timeout: 10000 } });
     return sb;
   }
   function lib() { // the client, loading the library first if this page did not
@@ -315,62 +317,100 @@
   function readLocal(course) { try { return JSON.parse(localStorage.getItem(localKey(course)) || '{}') || {}; } catch (e) { return {}; } }
   function writeLocal(course, map) { try { localStorage.setItem(localKey(course), JSON.stringify(map)); } catch (e) {} }
 
-  /* A copy of the account's answers kept on this device, per account and course key, so that a page draws at once
-     instead of waiting for the library and the account (that wait was the «loading» of a signed-in reader). It is
-     used only while recent (15 minutes, renewed by every page that reads or saves): after a break, or work on
-     another device, the page waits for the account as before. The account's copy, when it arrives, is folded into
-     the same map, and the next page draws with it. Signing out deletes every copy. */
-  var MIRROR_MS = 15 * 60 * 1000;
+  /* A page draws your progress from this device and does not wait for the network to do it.
+     Signed out, progress lives on the device (ndu.answers.<key>). Signed in, the device keeps a copy of the
+     account's answers per course key (ndu.m.<uid>.<key>, {t, a}), and a page draws from it at once, however old it
+     is. Waiting for the library, the sign-in and the account was the «loading» of a signed-in reader: it came back
+     after every break of a quarter of an hour, and it had no end when the database could not be reached.
+     The account is asked in the background. Its answers are folded into the same map (on each question the newer
+     answer wins, and an answer this device has and the account lacks is sent to it), the copy is renewed, and when
+     that changes anything the page is told (onSync) and draws again. Only a device with no copy yet (the first page
+     of a course after signing in on it) waits for the account, and WAIT ms at most. Signing out deletes every copy. */
+  var WAIT = 3000;
   function mKey(uid, course) { return 'ndu.m.' + uid + '.' + course; }
   function readMirror(uid, course) {
-    try { var m = JSON.parse(localStorage.getItem(mKey(uid, course)) || 'null'); return m && m.a && Date.now() - m.t < MIRROR_MS ? m.a : null; } catch (e) { return null; }
+    try { var m = JSON.parse(localStorage.getItem(mKey(uid, course)) || 'null'); return m && m.a ? m.a : null; } catch (e) { return null; }
   }
   function writeMirror(uid, course, map) { try { localStorage.setItem(mKey(uid, course), JSON.stringify({ t: Date.now(), a: map })); } catch (e) {} }
   function dropMirrors() {
     try { Object.keys(localStorage).forEach(function (k) { if (k.indexOf('ndu.m.') === 0) localStorage.removeItem(k); }); } catch (e) {}
   }
   function signOut() { dropMirrors(); return sb.auth.signOut().then(function () { dropMirrors(); location.href = 'index.html'; }); }
+  // pages that draw progress ask to be told when the account's copy changed it: fn(course key)
+  var syncFns = [];
+  function onSync(fn) { syncFns.push(fn); }
+  function told(course) { syncFns.forEach(function (f) { try { f(course); } catch (e) {} }); }
+  function when(a) { return (a && Date.parse(a.at)) || 0; }
+  function same(a, b) { return !!a && !!b && a.c === b.c && String(a.ch) === String(b.ch) && (a.n || 1) === (b.n || 1) && when(a) === when(b); }
+  // the newer answer to each question, from src into dst; true when dst changed
+  function fold(dst, src) {
+    var changed = false;
+    Object.keys(src).forEach(function (id) {
+      if ((!dst[id] || when(src[id]) > when(dst[id])) && !same(dst[id], src[id])) { dst[id] = src[id]; changed = true; }
+    });
+    return changed;
+  }
+  function refill(dst, src) { Object.keys(dst).forEach(function (id) { delete dst[id]; }); Object.keys(src).forEach(function (id) { dst[id] = src[id]; }); }
 
   // answers map: { [questionId]: { c: correct(bool), ch: choice(string), n: attempts, at: iso } }
   var mem = {};
   function answers(course) {
     if (mem[course]) return mem[course];
-    var uid = ON && signedHere() ? savedUid() : null, mir = uid ? readMirror(uid, course) : null, who = null, got = false;
-    var fresh = user().then(function (u) {
-      who = u ? u.id : null;
-      var local = readLocal(course);
-      if (!u || !sb) return local;
+    var uid = ON && signedHere() ? savedUid() : null;
+    // the account's answers under this key, asked in the background (map null: the account could not be reached)
+    var acct = user().then(function (u) {
+      if (!u || !sb) return { u: u, map: null };
       return sb.from('answers').select('question_id,choice,correct,attempts,updated_at').eq('course', course).then(function (r) {
         if (r.error) throw r.error;
-        got = true;
         var map = {};
-        r.data.forEach(function (row) { map[row.question_id] = { c: row.correct, ch: row.choice, n: row.attempts, at: row.updated_at }; });
-        // Answers given before signing in on this device are moved into the account once.
-        var up = [];
-        Object.keys(local).forEach(function (id) {
-          if (!map[id]) { map[id] = local[id]; up.push(row(u, course, id, local[id])); }
-        });
-        if (up.length) sb.from('answers').upsert(up, { onConflict: 'user_id,course,question_id' }).then(function (res) { if (!res.error) writeLocal(course, {}); });
-        if (!mir) writeMirror(u.id, course, map);
-        return map;
-      }).catch(function () { return local; });
-    });
-    if (!mir) return (mem[course] = fresh);
-    // drawn from the copy; the account's copy is folded in when it comes (an answer given meanwhile is kept)
-    var since = Date.now(), mine = function (id) { return mir[id] && Date.parse(mir[id].at) >= since; };
-    fresh.then(function (map) {
-      if (who !== uid) { // signed out, or into another account, meanwhile: the copy is not theirs
-        dropMirrors();
-        Object.keys(mir).forEach(function (id) { delete mir[id]; });
-        Object.keys(map).forEach(function (id) { mir[id] = map[id]; });
+        r.data.forEach(function (x) { map[x.question_id] = { c: x.correct, ch: x.choice, n: x.attempts, at: x.updated_at }; });
+        return { u: u, map: map };
+      }).catch(function () { return { u: u, map: null }; });
+    }, function () { return { u: null, map: null }; });
+
+    var W = uid ? readMirror(uid, course) : null, handed = false;
+    var done = acct.then(function (R) {
+      var u = R.u, L = readLocal(course);
+      if (!u) {
+        // the sign-in is still on this device but could not be renewed (no network): the copy stays as it is
+        if (uid && signedHere() && savedUid() === uid) { if (W && fold(W, L) && handed) told(course); return; }
+        // signed out (or never signed in here): this device's own progress, and no account copy
+        if (uid) dropMirrors();
+        if (!W) W = L; else { refill(W, L); if (handed) told(course); }
         return;
       }
-      if (!got) return; // the account did not answer (no network): the copy stays as it is
-      Object.keys(mir).forEach(function (id) { if (!map[id] && !mine(id)) delete mir[id]; });
-      Object.keys(map).forEach(function (id) { if (!mine(id)) mir[id] = map[id]; });
-      writeMirror(uid, course, mir);
-    });
-    return (mem[course] = Promise.resolve(mir));
+      if (uid && u.id !== uid && W) { dropMirrors(); refill(W, {}); } // the copy was another account's
+      var had = !!W;
+      if (!W) W = {};
+      // answers kept on this device while signed out, or while the account could not be reached
+      var changed = fold(W, L);
+      if (R.map) {
+        if (fold(W, R.map)) changed = true;
+        // what only this device has, or has newer, goes to the account; then it leaves the device store
+        var up = Object.keys(W).filter(function (id) { return !R.map[id] || when(W[id]) > when(R.map[id]); }).map(function (id) { return row(u, course, id, W[id]); });
+        var settle = function () {
+          var L2 = readLocal(course), n = 0;
+          Object.keys(L).forEach(function (id) { if (L2[id] && when(L2[id]) <= when(L[id])) delete L2[id]; });
+          Object.keys(L2).forEach(function () { n++; });
+          if (Object.keys(L).length) writeLocal(course, n ? L2 : {});
+        };
+        if (up.length) sb.from('answers').upsert(up, { onConflict: 'user_id,course,question_id' }).then(function (res) { if (!res.error) settle(); });
+        else settle();
+      }
+      if (R.map || had) writeMirror(u.id, course, W); // a copy is made from the account's answers, never from nothing
+      if (changed && handed) told(course);
+    }).catch(function () {});
+
+    // signed in, with a copy on this device: drawn from it now (with any answers kept on the device meanwhile)
+    if (W) { fold(W, readLocal(course)); handed = true; return (mem[course] = Promise.resolve(W)); }
+    // signed out: this device's own progress (the account is not asked: there is no sign-in)
+    if (!uid) return (mem[course] = done.then(function () { handed = true; return W || readLocal(course); }));
+    // signed in, nothing on this device yet: the account is waited for, WAIT ms at most
+    return (mem[course] = new Promise(function (res) {
+      var give = function () { if (handed) return; if (!W) W = readLocal(course); handed = true; res(W); };
+      var tm = setTimeout(give, WAIT);
+      done.then(function () { clearTimeout(tm); give(); });
+    }));
   }
   function row(u, course, id, a) {
     return { user_id: u.id, course: course, question_id: +id, choice: String(a.ch), correct: !!a.c, attempts: a.n || 1, updated_at: a.at || new Date().toISOString() };
@@ -380,9 +420,11 @@
       var prev = map[id];
       var a = { c: !!correct, ch: String(choice), n: (prev && prev.n ? prev.n : 0) + 1, at: new Date().toISOString() };
       map[id] = a;
+      // on this device at once, whatever the network does: a page left before the account answers loses nothing
+      var uid = ON && signedHere() ? savedUid() : null;
+      if (uid) writeMirror(uid, course, map);
       return user().then(function (u) {
         if (!u || !sb) { var l = readLocal(course); l[id] = a; writeLocal(course, l); return 'local'; }
-        writeMirror(u.id, course, map);
         return sb.from('answers').upsert([row(u, course, id, a)], { onConflict: 'user_id,course,question_id' }).then(function (r) {
           if (r.error) { var l = readLocal(course); l[id] = a; writeLocal(course, l); return 'local'; }
           return 'cloud';
@@ -658,7 +700,7 @@
   window.NDU = {
     LANG: LANG, UI: UI, gloss: gloss, tx: tx, secT: secT, refLat: refLat, t: t, fmt: fmt, countAr: countAr, chNo: chNo, marked: marked, pct: pct, r2: r2, pct2: pct2, courseMeta: courseMeta, semMeta: semMeta, pick: pick, el: el, ICON: ICON, qs: qs,
     getJSON: getJSON, courses: courses, courseBySlug: courseBySlug,
-    sb: function () { return sb; }, lib: lib, user: user, answers: answers, saveAnswer: saveAnswer, review: review, record: record, stats: stats,
+    sb: function () { return sb; }, lib: lib, user: user, answers: answers, onSync: onSync, saveAnswer: saveAnswer, review: review, record: record, stats: stats,
     flags: flags, saveExam: saveExam, lastExam: lastExam,
     header: header, footer: footer, localNote: localNote, authorEl: authorEl
   };

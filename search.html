@@ -7,9 +7,9 @@
 <title>البحث في المقررات — مكتبة المقررات</title>
 <meta name="description" content="ابحث عن أي كلمة في أسئلة مقررات ماجستير العلوم العسكرية وملخصاتها.">
 <link rel="icon" href="assets/img/crest-color.png">
-<link rel="stylesheet" href="css/site.css?v=20261211a">
+<link rel="stylesheet" href="css/site.css?v=20261212a">
 <script src="js/config.js"></script>
-<script src="js/app.js?v=20261211a"></script>
+<script src="js/app.js?v=20261212a"></script>
 </head>
 <body>
 <header id="top"></header>
@@ -34,7 +34,7 @@
     tq: 'الأسئلة', tf_: 'الملفات', tc: 'المقررات', more: 'عرض المزيد', practise: 'تدرّب على هذا الموضوع', right: 'الإجابة الصحيحة',
     tf: 'صح أم خطأ', mc: 'اختيار من متعدد', t: 'صح', f: 'خطأ', short: 'اكتب حرفين على الأقل.',
     page: function (p) { return 'صفحة ' + fmt(p); }, open: 'افتح الصفحة', dl: 'تنزيل الملف', byCourse: 'حسب المقرر:',
-    filesLoading: 'جارٍ البحث في نصوص الملفات…', noneHere: 'لا نتائج في هذا القسم.', goCourse: 'صفحة المقرر',
+    filesLoading: 'جارٍ البحث في نصوص الملفات…', qLoading: 'جارٍ البحث في الأسئلة…', noneHere: 'لا نتائج في هذا القسم.', goCourse: 'صفحة المقرر',
     times: function (n) { return n === 1 ? 'مرة واحدة' : n === 2 ? 'مرتان' : fmt(n) + (n <= 10 ? ' مرات' : ' مرة'); }
   } : {
     title: 'Search all courses', alt: 'البحث في المقررات', crumb: 'Search',
@@ -45,7 +45,7 @@
     tq: 'Questions', tf_: 'Files', tc: 'Courses', more: 'Show more', practise: 'Practise this topic', right: 'Right answer',
     tf: 'True or false', mc: 'Multiple choice', t: 'صح', f: 'خطأ', short: 'Type at least two letters.',
     page: function (p) { return 'Page ' + p; }, open: 'Open the page', dl: 'Download', byCourse: 'By course:',
-    filesLoading: 'Searching the file texts…', noneHere: 'No results in this section.', goCourse: 'Course page',
+    filesLoading: 'Searching the file texts…', qLoading: 'Searching the questions…', noneHere: 'No results in this section.', goCourse: 'Course page',
     times: function (n) { return n === 1 ? 'once' : n + ' times'; }
   };
   document.title = T.title + (ar ? ' — مكتبة المقررات' : ' — Course Library');
@@ -142,20 +142,28 @@
     return filesP[c.slug];
   }
 
+  /* The page does not wait for the question banks (all seven, 2.6 MB, on a first visit): the search box is ready at
+     once, and a search runs as soon as the banks it covers are here: one course's bank for a search in one course
+     (most often already on the device from its course page), every bank for a search in all of them. */
+  var READY = {}, again = 0;
   N.courses().then(function (d) {
     COURSES = d.courses.filter(function (c) { return c.slug; });
     COURSES.forEach(function (c) { cSel.appendChild(el('option', { value: c.slug, text: ar ? c.ar : c.en })); });
-    return Promise.all(COURSES.filter(function (c) { return c.bank; }).map(function (c) {
-      return N.getJSON(c.bank).then(function (b) {
+    COURSES.filter(function (c) { return c.bank; }).forEach(function (c) {
+      N.getJSON(c.bank).then(function (b) {
         var secs = {}; b.sections.forEach(function (s) { secs[s.id] = s; });
-        b.questions.forEach(function (q) {
+        var ci = COURSES.indexOf(c);
+        b.questions.forEach(function (q, qi) {
           var s = secs[q.s];
-          DATA.push({ c: c, q: q, s: s, ch: b.chapters[s.ch], why: b.why ? { ar: b.why, en: 'Explanation' } : { ar: 'التعليل من الكراس', en: 'Explanation from the booklet' },
+          DATA.push({ o: ci * 1e5 + qi, c: c, q: q, s: s, ch: b.chapters[s.ch], why: b.why ? { ar: b.why, en: 'Explanation' } : { ar: 'التعليل من الكراس', en: 'Explanation from the booklet' },
             blob: norm([q.q, (q.o || []).join(' '), q.e.replace(/[⟦⟧]/g, ''), s.title].join(' ')) });
         });
+      }).catch(function () {}).then(function () { // a bank that cannot be read leaves the search to the others
+        READY[c.slug] = true;
+        // the search waiting for its banks runs once the last of them is here
+        if (words(qIn.value.trim()).length && (!cSel.value || cSel.value === c.slug) && !missing(cSel.value)) { clearTimeout(again); again = setTimeout(function () { run(false); }, 60); }
       });
-    }));
-  }).then(function () {
+    });
     document.getElementById('loading').remove();
     main.appendChild(out);
     qIn.value = N.qs('q') || '';
@@ -181,6 +189,8 @@
     if (TAB === 'f') p.push('t=f');
     history.replaceState(null, '', 'search.html' + (p.length ? '?' + p.join('&') : ''));
   }
+  // whether a question bank that a search in this course ('' = all courses) covers is still on its way
+  function missing(course) { return COURSES.some(function (c) { return c.bank && !READY[c.slug] && (!course || c.slug === course); }); }
   function count(blob, ws) { var n = 0; ws.forEach(function (w) { var i = -1; while ((i = blob.indexOf(w, i + 1)) > -1) n++; }); return n; }
 
   function run(push) {
@@ -192,12 +202,14 @@
       out.appendChild(examples());
       return;
     }
+    // the banks this search covers are not all here yet: it runs again as soon as they are
+    if (missing(course)) { out.appendChild(el('p', { class: 'muted sload', role: 'status', text: T.qLoading })); return; }
     var res = ws.map(rx);
     var scope = COURSES.filter(function (c) { return !course || c.slug === course; });
     // questions: matches in the question itself first
     var qh = DATA.filter(function (x) { return (!course || x.c.slug === course) && ws.every(function (w) { return x.blob.indexOf(w) > -1; }); });
     qh.forEach(function (x) { x.score = ws.filter(function (w) { return norm(x.q.q).indexOf(w) > -1; }).length * 2 + ws.filter(function (w) { return norm((x.q.o || []).join(' ')).indexOf(w) > -1; }).length; });
-    qh.sort(function (a, b) { return b.score - a.score; });
+    qh.sort(function (a, b) { return b.score - a.score || a.o - b.o; }); // equal scores in the order of the courses, whatever bank came first
     // courses whose name matches
     var ch = COURSES.filter(function (c) { var b = norm(c.ar + ' ' + c.en); return ws.every(function (w) { return b.indexOf(w) > -1; }); });
 

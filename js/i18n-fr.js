@@ -749,6 +749,7 @@ window.NDU_FR = {
   "Search term": "Terme recherché",
   "Search the questions": "Rechercher dans les questions",
   "Searching the file texts…": "Recherche dans le texte des fichiers…",
+  "Searching the questions…": "Recherche dans les questions…",
   "Second-class honours": "Mention d'honneur de second rang",
   "second-class honours ({0} or more)": "mention d'honneur de second rang ({0} ou plus)",
   "Second-class honours ({0} or more) is already yours": "La mention d'honneur de second rang ({0} ou plus) vous est déjà acquise",

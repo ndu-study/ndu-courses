@@ -6,10 +6,10 @@
 <meta name="theme-color" content="#0A4644">
 <title>صفحة المقرر — مكتبة المقررات</title>
 <link rel="icon" href="assets/img/crest-color.png">
-<link rel="stylesheet" href="css/site.css?v=20261211a">
+<link rel="stylesheet" href="css/site.css?v=20261212a">
 <script src="js/config.js"></script>
-<script src="js/app.js?v=20261211a"></script>
-<script src="js/plan.js?v=20261211a"></script>
+<script src="js/app.js?v=20261212a"></script>
+<script src="js/plan.js?v=20261212a"></script>
 </head>
 <body>
 <header id="top"></header>
@@ -84,29 +84,55 @@
       if (bank) { chChip.textContent = ar ? N.countAr(nCh, 'ch') + ' · ' + N.countAr(nTopics, 'topic') : nCh + ' chapters · ' + nTopics + ' topics'; chChip.className = ''; chChip.removeAttribute('aria-hidden'); }
       else chChip.remove();
     }
-    // then a loading card while your progress arrives
+    // a loading card: seen only when your progress is not on this device yet and your account takes over half a second
     var loading = el('div', { class: 'card raised loading', id: 'loading', role: 'status', text: N.t('loading') });
     main.appendChild(loading);
+    /* The page is drawn from your progress as this device holds it. When your account's copy changes it afterwards
+       (answers given on another device), everything below the hero is drawn again in place: open chapters stay open,
+       the focused link keeps the focus, and the page does not move. */
+    var shown = null, again = 0;
+    function progressP() {
+      return Promise.all([
+        bank ? N.answers(slug) : {}, bank ? N.review(slug) : null,
+        M.info ? N.getJSON(M.info).catch(function () { return null; }) : null,
+        N.getJSON('data/plan.json').catch(function () { return null; }),
+        bank ? N.flags(slug).catch(function () { return null; }) : null,
+        bank ? N.lastExam(slug).catch(function () { return null; }) : null
+      ]);
+    }
+    if (bank) N.onSync(function (k) {
+      if (!shown || k.split(':')[0] !== slug) return;
+      clearTimeout(again); again = setTimeout(function () { progressP().then(draw); }, 80);
+    });
+    function put(host) {
+      var nodes = Array.prototype.slice.call(host.childNodes);
+      if (!shown) { main.appendChild(host); shown = nodes; return; }
+      var open = [], y = window.scrollY, fa = document.activeElement, fh = fa && main.contains(fa) ? fa.getAttribute('href') : null;
+      main.querySelectorAll('.chlist details').forEach(function (d, i) { if (d.open) open.push(i); });
+      main.insertBefore(host, shown[0]);
+      shown.forEach(function (n) { n.remove(); });
+      shown = nodes;
+      var ds = main.querySelectorAll('.chlist details');
+      open.forEach(function (i) { if (ds[i]) ds[i].open = true; });
+      if (fh) shown.some(function (n) { var t = n.querySelector && n.querySelector('a[href="' + fh.replace(/["\\]/g, '\\$&') + '"]'); if (t) t.focus({ preventScroll: true }); return !!t; });
+      if (window.scrollY !== y) window.scrollTo(0, y);
+    }
+    return progressP().then(draw);
 
-    return Promise.all([
-      bank ? N.answers(slug) : {}, bank ? N.review(slug) : null,
-      M.info ? N.getJSON(M.info).catch(function () { return null; }) : null,
-      N.getJSON('data/plan.json').catch(function () { return null; }),
-      bank ? N.flags(slug).catch(function () { return null; }) : null,
-      bank ? N.lastExam(slug).catch(function () { return null; }) : null
-    ]).then(function (rr) {
+    function draw(rr) {
       var map = rr[0], R = rr[1], info = rr[2], plan = rr[3], F = rr[4], LX = rr[5];
       var st = bank ? N.stats(bank, map) : null;
       var openN = bank ? bank.questions.filter(function (q) { return R.open(q.id); }).length : 0;
       var flagN = F ? F.ids().filter(function (id) { return bank.questions.some(function (q) { return q.id === id; }); }).length : 0;
       loading.remove();
       if (!bank) return noBank(main, info, plan);
+      var host = document.createDocumentFragment();
 
       /* the course exam: date, time, place and a countdown, shown until exam day is over;
          then, in the two weeks before it, how ready you are and what to do today */
       if (info && info.exam) {
-        var xc = examCard(info.exam, M); if (xc) main.appendChild(xc);
-        var rc = readyCard(info.exam, bank, st, map, R, openN, flagN, LX); if (rc) main.appendChild(rc);
+        var xc = examCard(info.exam, M); if (xc) host.appendChild(xc);
+        var rc = readyCard(info.exam, bank, st, map, R, openN, flagN, LX); if (rc) host.appendChild(rc);
       }
 
       /* progress strip */
@@ -133,11 +159,11 @@
         el('a', { class: 'btn pri big', href: 'quiz.html?c=' + slug + '&mode=continue', html: '' }, [st.done ? (ar ? 'أكمل من حيث توقفت' : 'Continue where you left off') : (ar ? 'ابدأ التدريب' : 'Start practising')])
       ]);
       strip.lastChild.insertAdjacentHTML('beforeend', N.ICON.fwd.replace('class="flip"', 'class="flip" width="18" height="18"'));
-      main.appendChild(strip);
+      host.appendChild(strip);
       N.localNote(strip.querySelector('.main'));
 
       /* about the course: overview, teaching strategy, assessment split, units */
-      if (info) main.appendChild(about(info, plan));
+      if (info) host.appendChild(about(info, plan));
 
       /* materials */
       var sec = el('section', { class: 'sec', 'aria-labelledby': 'h-mat' }, [
@@ -249,8 +275,9 @@
           ])
         ]));
       }
-      main.appendChild(sec);
-    });
+      host.appendChild(sec);
+      put(host);
+    }
   }).catch(function () {
     var l = document.getElementById('loading');
     if (l) l.textContent = N.t('loadErr'); else hLoad.textContent = N.t('loadErr');
