@@ -255,7 +255,8 @@ a.ccard:hover{border-color:var(--teal);color:var(--ink)}
 .plist{list-style:none;margin:0;padding:6px 18px}
 .plist li{padding:14px 0;border-bottom:1px solid var(--line-2)}
 .plist li:last-child{border-bottom:0}
-.weak{display:flex;flex-wrap:wrap;gap:12px}
+/* the progress page's row of weak topics: div only, since the exam results mark rows under 80% as tr.weak */
+div.weak{display:flex;flex-wrap:wrap;gap:12px}
 .wcard{flex:1 1 280px;min-width:0;display:flex;flex-direction:column;gap:4px;padding:16px}
 .wcard h3{margin:0;font-size:17px;font-weight:800;line-height:1.5}
 .wcard .sc{margin:2px 0 0;font-size:14px}
