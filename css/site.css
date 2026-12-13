@@ -1015,6 +1015,26 @@ main.page{min-height:calc(100vh - 72px)}
 .mgrid.four{grid-template-columns:repeat(2,minmax(0,1fr))}
 .mcard .mb.gold{background:#9A7A2E}
 @media (max-width:600px){.mgrid.four{grid-template-columns:minmax(0,1fr)}}
+/* the Course 52 exam test (last year's exam points as one test shaped like the exam): its gold card under the
+   chapter list on the course page; before it starts, its share of each chapter; in the question numbers, a line
+   for each of its two parts; in the results, why the option chosen was wrong */
+.pwrap{padding:12px 20px 0}
+.mcard.pcard{background:var(--cream);border-color:var(--cream-line)}
+.mcard.pcard:hover{border-color:#C9A85B;background:var(--cream);color:var(--ink)}
+.mcard.pcard .mi{background:var(--gold-fill)}
+.mcard.pcard .mt{flex:1 1 auto}
+.mcard.pcard .mt b{font-size:15.5px;color:var(--gold-ink)}
+.mcard.pcard .mt .plast{margin-top:2px;color:var(--gold-ink);font-weight:700}
+.mcard.pcard .pgo{flex:none;display:flex;color:var(--gold-ink)}
+.mcard.pcard .pgo svg{width:20px;height:20px}
+.xsplit{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.xsplit li{display:flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;background:var(--cream);border:1px solid var(--cream-line);color:var(--gold-ink);font-size:13.5px}
+.xsplit b{font-size:15px}
+.xnote{margin:0;font-size:14px;line-height:1.8;color:var(--mut)}
+.xpal .xph{grid-column:1/-1;margin:8px 0 0;font-size:12.5px;font-weight:800;color:var(--mut)}
+.xpal .xph:first-child{margin-top:0}
+.xn{margin:2px 0 4px;font-size:14px;line-height:1.7;color:var(--bad-ink)}
+.xn b{font-weight:800}
 /* readiness for the course exam, in the two weeks before it */
 .rcard{padding:18px 20px;margin-bottom:18px}
 .rtop{display:flex;align-items:center;gap:16px}

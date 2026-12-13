@@ -6,10 +6,10 @@
 <meta name="theme-color" content="#0A4644">
 <title>صفحة المقرر — مكتبة المقررات</title>
 <link rel="icon" href="assets/img/crest-color.png">
-<link rel="stylesheet" href="css/site.css?v=20261212a">
+<link rel="stylesheet" href="css/site.css?v=20261213a">
 <script src="js/config.js"></script>
-<script src="js/app.js?v=20261212a"></script>
-<script src="js/plan.js?v=20261212a"></script>
+<script src="js/app.js?v=20261213a"></script>
+<script src="js/plan.js?v=20261213a"></script>
 </head>
 <body>
 <header id="top"></header>
@@ -97,7 +97,8 @@
         M.info ? N.getJSON(M.info).catch(function () { return null; }) : null,
         N.getJSON('data/plan.json').catch(function () { return null; }),
         bank ? N.flags(slug).catch(function () { return null; }) : null,
-        bank ? N.lastExam(slug).catch(function () { return null; }) : null
+        bank ? N.lastExam(slug).catch(function () { return null; }) : null,
+        bank && bank.pastTest ? N.lastExam(slug, 2).catch(function () { return null; }) : null // the last Course 52 exam test
       ]);
     }
     if (bank) N.onSync(function (k) {
@@ -120,7 +121,7 @@
     return progressP().then(draw);
 
     function draw(rr) {
-      var map = rr[0], R = rr[1], info = rr[2], plan = rr[3], F = rr[4], LX = rr[5];
+      var map = rr[0], R = rr[1], info = rr[2], plan = rr[3], F = rr[4], LX = rr[5], LP = rr[6];
       var st = bank ? N.stats(bank, map) : null;
       var openN = bank ? bank.questions.filter(function (q) { return R.open(q.id); }).length : 0;
       var flagN = F ? F.ids().filter(function (id) { return bank.questions.some(function (q) { return q.id === id; }); }).length : 0;
@@ -209,6 +210,25 @@
           badge ? el('span', { class: 'mb' + (tone ? ' ' + tone : ''), text: fmt(badge) }) : null
         ]);
       };
+      /* the Course 52 exam test: last year's exam points (the gold topics above) as one test shaped like the exam,
+         true or false first and multiple choice after, timed; its counts come from bank.pastTest */
+      var pastCard = null, PT = bank.pastTest;
+      if (PT) {
+        var pTF = 0, pMC = 0;
+        Object.keys(PT.per).forEach(function (k) { pTF += PT.per[k][0]; pMC += PT.per[k][1]; });
+        var pN = pTF + pMC, pMin = PT.min || pN;
+        pastCard = el('div', { class: 'pwrap' }, [el('a', { class: 'mcard pcard', href: 'quiz.html?c=' + slug + '&mode=past' }, [
+          el('span', { class: 'mi', html: '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>' }),
+          el('span', { class: 'mt' }, [
+            el('b', { text: ar ? 'اختبار تحديد الدورة (٥٢)' : 'Course 52 exam: full test' }),
+            el('span', { text: ar ? N.countAr(pN, 'q') + ' كالاختبار: ' + fmt(pTF) + ' صح وخطأ ثم ' + fmt(pMC) + ' اختيار من متعدد، في ' + fmt(pMin) + ' دقيقة'
+              : pN + ' questions like the exam: ' + pTF + ' true or false, then ' + pMC + ' multiple choice, in ' + pMin + ' minutes' }),
+            LP ? el('span', { class: 'plast', text: ar ? 'آخر محاولة: ' + pct(LP.right / LP.total * 100) + ' (' + fmt(LP.right) + ' من ' + fmt(LP.total) + ')'
+              : 'Last attempt: ' + pct(LP.right / LP.total * 100) + ' (' + LP.right + ' of ' + LP.total + ')' }) : null
+          ]),
+          el('span', { class: 'pgo', html: N.ICON.fwd })
+        ])]);
+      }
       var bankCard = el('article', { class: 'card bank', 'aria-labelledby': 'h-bank' }, [
         el('div', { class: 'bank-h' }, [
           el('span', { class: 'ic', html: N.ICON.bank }),
@@ -222,6 +242,7 @@
         el('p', { class: 'intro', text: ar ? 'افتح الفصل لترى مواضيعه. بعد كل إجابة يظهر الصواب وتعليله وموضعه في ' + BW.ar + '.' : 'Open a chapter to see its topics. After each answer you see the right choice, the reason, and where it is in the ' + BW.en + '.' }),
         M.bankNote ? el('p', { class: 'intro bnote', text: ar ? M.bankNote.ar : M.bankNote.en }) : null,
         chl,
+        pastCard,
         el('div', { class: 'modes' }, [
           el('div', { class: 'lbl', text: ar ? 'طرق أخرى للتدريب' : 'Other ways to practise' }),
           el('div', { class: 'mgrid four' }, [

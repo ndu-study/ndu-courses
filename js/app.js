@@ -468,12 +468,13 @@
     });
   }
   /* ── the last exam simulation: one row under '<course>:x', question 1. choice holds "right/total",
-     attempts counts the simulations taken, updated_at says when. ── */
+     attempts counts the simulations taken, updated_at says when. Question 2 holds the last «Course 52 exam» test
+     (the standalone test made of last year's exam points) in the same way. ── */
   function xkey(course) { return course + ':x'; }
-  function saveExam(course, right, total) { return saveAnswer(xkey(course), 1, right + '/' + total, right / total >= 0.8); }
-  function lastExam(course) {
+  function saveExam(course, right, total, which) { return saveAnswer(xkey(course), which || 1, right + '/' + total, right / total >= 0.8); }
+  function lastExam(course, which) {
     return answers(xkey(course)).then(function (m) {
-      var a = m[1];
+      var a = m[which || 1];
       if (!a || !/^\d+\/\d+$/.test(a.ch)) return null;
       var p = a.ch.split('/');
       return { right: +p[0], total: +p[1], at: a.at, n: a.n || 1 };

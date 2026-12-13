@@ -6,9 +6,9 @@
 <meta name="theme-color" content="#0A4644">
 <title>بنك الأسئلة — مكتبة المقررات</title>
 <link rel="icon" href="assets/img/crest-color.png">
-<link rel="stylesheet" href="css/site.css?v=20261212a">
+<link rel="stylesheet" href="css/site.css?v=20261213a">
 <script src="js/config.js"></script>
-<script src="js/app.js?v=20261212a"></script>
+<script src="js/app.js?v=20261213a"></script>
 </head>
 <body>
 <header id="top"></header>
@@ -117,6 +117,8 @@
     var title = '', sub = '', queue = [], nextSec = null, curSec = null, curCh = null;
     var rv = null; // mistakes review session: { streak: {id: 0..2}, total, mastered, openAll }
 
+    var PASTNAME = ar ? 'اختبار تحديد الدورة (٥٢)' : 'Course 52 exam: full test';
+    function partName(k) { return k === 1 ? (ar ? 'الجزء الأول: صح وخطأ' : 'Part 1: true or false') : (ar ? 'الجزء الثاني: اختيار من متعدد' : 'Part 2: multiple choice'); }
     function qKind(tf) { return ar ? (tf ? 'صح أم خطأ' : 'اختيار من متعدد') : (tf ? 'True or false' : 'Multiple choice'); }
     function chTitle(k) { return ar ? bank.chapters[k] : N.chNo(M, bank, k) + ' — ' + (M.chaptersEn[k] || ''); }
     function sectionAfter(id) { var i = bank.sections.findIndex(function (s) { return s.id === id; }); return bank.sections[i + 1] || null; }
@@ -159,7 +161,8 @@
       if (withReport) kids.push(el('a', { class: 'qtool rep', href: repHref(q, null), target: '_blank', rel: 'noopener', html: N.ICON.report }, [el('span', { text: ar ? 'أبلغ عن خطأ' : 'Report an error' })]));
       return el('div', { class: 'qtools', lang: N.UI }, kids); // labels in the reader's language, inside the Arabic card
     }
-    if (mode === 'exam') { exam(); return; }
+    if (mode === 'past' && !bank.pastTest) mode = 'exam'; // a course without last year's exam points has the simulation only
+    if (mode === 'exam' || mode === 'past') { exam(mode === 'past'); return; }
 
     if (mode === 'continue') {
       var cand = st.lastSec && st.bySec[st.lastSec].done < st.bySec[st.lastSec].total ? st.lastSec : null;
@@ -212,9 +215,11 @@
       bank.sections.forEach(function (s) { if (s.ch === +k) steps.push({ sec: s }); });
       steps.push({ ch: k });
     });
+    if (bank.pastTest) steps.push({ past: true }); // the course page shows the Course 52 exam test under the chapters
     function stepAt(f) { return steps.findIndex(f); }
     function stepAct(x, cont) {
       if (!x) return { href: 'quiz.html?c=' + slug + '&mode=exam', text: ar ? 'التالي: محاكاة الاختبار' : 'Next: exam simulation' };
+      if (x.past) return { href: 'quiz.html?c=' + slug + '&mode=past', text: ar ? 'التالي: ' + PASTNAME : 'Next: ' + PASTNAME };
       if (x.ch) return { href: 'quiz.html?c=' + slug + '&mode=chapter&ch=' + x.ch, text: ar ? 'التالي: اختبار ' + N.chNo(M, bank, x.ch) + ' كاملاً' : 'Next: full chapter test (' + N.chNo(M, bank, x.ch) + ')' };
       var s = x.sec, lead = cont ? (ar ? 'أكمل: ' : 'Continue: ') : s.past ? (ar ? 'التالي: ' : 'Next: ') : (ar ? 'الموضوع التالي: ' : 'Next topic: ');
       return { href: 'quiz.html?c=' + slug + '&mode=topic&s=' + s.id, text: lead + N.secT(s) };
@@ -426,16 +431,74 @@
       N.localNote(stage);
     }
 
-    /* ── exam simulation: no feedback until you hand in, one minute per question ── */
-    function exam() {
-      var KEYX = 'ndu.exam.' + slug, timer = null;
-      heading(ar ? 'محاكاة الاختبار' : 'Exam simulation', ar ? 'أسئلة من المقرر كله بمؤقت' : 'Timed questions from the whole course');
+    /* ── exam simulation: no feedback until you hand in, one minute per question. With past set, the Course 52 exam
+       test instead: last year's exam points (the past:true topics) as one test shaped like the exam, true or false
+       first and multiple choice after, in the counts per chapter that bank.pastTest sets (see pastDraw). ── */
+    function exam(past) {
+      var PT = past ? bank.pastTest : null, KEYX = (past ? 'ndu.pastx.' : 'ndu.exam.') + slug, timer = null;
+      var XT = past ? PASTNAME : (ar ? 'محاكاة الاختبار' : 'Exam simulation');
+      var pTF = 0, pMC = 0;
+      if (PT) Object.keys(PT.per).forEach(function (k) { pTF += PT.per[k][0]; pMC += PT.per[k][1]; });
+      var pMin = PT ? PT.min || pTF + pMC : 0;
+      heading(XT, past ? (ar ? nQ(pTF + pMC) + '، ' + fmt(pTF) + ' صح وخطأ ثم ' + fmt(pMC) + ' اختيار من متعدد، في ' + fmt(pMin) + ' دقيقة' : (pTF + pMC) + ' questions, ' + pTF + ' true or false then ' + pMC + ' multiple choice, in ' + pMin + ' minutes')
+        : (ar ? 'أسئلة من المقرر كله بمؤقت' : 'Timed questions from the whole course'));
       function loadX() { try { var x = JSON.parse(localStorage.getItem(KEYX) || 'null'); return x && x.end > Date.now() && x.ids && x.ids.every(function (id) { return qById[id]; }) ? x : null; } catch (e) { return null; } }
       function saveX(x) { try { localStorage.setItem(KEYX, JSON.stringify(x)); } catch (e) { /* storage unavailable */ } }
       function dropX() { try { localStorage.removeItem(KEYX); } catch (e) { /* ignore */ } }
       function clock(ms) { var s = Math.max(0, Math.ceil(ms / 1000)), m = Math.floor(s / 60); s = s % 60; return fmt(m) + ':' + fmt((s < 10 ? '0' : '') + s); }
       function mins(n) { return ar ? (n === 1 ? 'دقيقة واحدة' : n === 2 ? 'دقيقتان' : fmt(n) + (n <= 10 ? ' دقائق' : ' دقيقة')) : n + (n === 1 ? ' minute' : ' minutes'); }
       function answeredCount(x) { return Object.keys(x.ans).length; }
+
+      /* ── the questions of one Course 52 exam test. Per chapter, as many true-or-false and multiple-choice questions
+         as pastTest.per sets ([true or false, multiple choice]), so each chapter keeps its weight in last year's exam
+         points. Never both questions of a pair in pastTest.pairs (one of them gives away the other's answer). And
+         every question left out of the last test comes back in this one, so two tests in a row cover all of them:
+         per chapter, half the pairs give way on the true-or-false side and half on the multiple-choice side, so the
+         next test can always bring the left-out one back. Order: all the true or false (part 1), then all the
+         multiple choice (part 2), each part in a new random order. ── */
+      function pastDraw() {
+        var KO = 'ndu.pastout.' + slug, due = {}, drop = {}, partner = {}, cells = {}, cap = {}, byCh = {};
+        try { (JSON.parse(localStorage.getItem(KO) || '[]') || []).forEach(function (id) { due[id] = 1; }); } catch (e) { /* none kept */ }
+        var pool = bank.questions.filter(function (q) { return secById[q.s] && secById[q.s].past; });
+        function cell(q) { return secById[q.s].ch + ':' + q.t; }
+        pool.forEach(function (q) { (cells[cell(q)] = cells[cell(q)] || []).push(q); });
+        Object.keys(cells).forEach(function (c) {
+          var k = c.split(':'), want = (PT.per[k[0]] || [0, 0])[k[1] === 'tf' ? 0 : 1];
+          cap[c] = Math.max(0, cells[c].length - want); // how many of this chapter's questions of this kind stay out
+        });
+        function out(q) { if (cap[cell(q)] > 0) { drop[q.id] = 1; cap[cell(q)]--; return true; } return false; }
+        (PT.pairs || []).forEach(function (p) {
+          var a = qById[p[0]], b = qById[p[1]];
+          if (!a || !b || !secById[a.s].past || !secById[b.s].past) return;
+          partner[a.id] = b.id; partner[b.id] = a.id;
+          (byCh[secById[a.s].ch] = byCh[secById[a.s].ch] || []).push([a, b]);
+        });
+        Object.keys(byCh).forEach(function (ch) {
+          var nA = 0, nB = 0, free = [];
+          shuffle(byCh[ch]).forEach(function (p) {
+            if (due[p[0].id] && due[p[1].id]) return;
+            if (due[p[0].id]) { if (out(p[1])) nB++; }
+            else if (due[p[1].id]) { if (out(p[0])) nA++; }
+            else free.push(p);
+          });
+          free.forEach(function (p) {
+            var okA = cap[cell(p[0])] > 0, okB = cap[cell(p[1])] > 0;
+            if (okA && (!okB || nA < nB || (nA === nB && Math.random() < 0.5))) { out(p[0]); nA++; }
+            else if (okB) { out(p[1]); nB++; }
+          });
+        });
+        // the rest of each share: questions outside the pairs first; one left out last time only if nothing else is left
+        Object.keys(cells).forEach(function (c) {
+          var open = function (q) { return !drop[q.id]; };
+          [cells[c].filter(function (q) { return open(q) && !due[q.id] && !partner[q.id]; }),
+           cells[c].filter(function (q) { return open(q) && !due[q.id] && partner[q.id] && !drop[partner[q.id]]; }),
+           cells[c].filter(open)].forEach(function (list) { shuffle(list).forEach(function (q) { if (!drop[q.id]) out(q); }); });
+        });
+        var tf = [], mc = [];
+        pool.forEach(function (q) { if (!drop[q.id]) (q.t === 'tf' ? tf : mc).push(q.id); });
+        try { localStorage.setItem(KO, JSON.stringify(Object.keys(drop).map(Number))); } catch (e) { /* storage unavailable */ }
+        return { ids: shuffle(tf).concat(shuffle(mc)), split: tf.length };
+      }
 
       setup();
 
@@ -449,6 +512,7 @@
             el('button', { type: 'button', class: 'btn pri', text: ar ? 'أكمل الاختبار' : 'Resume the exam', onclick: function () { run(saved); } })
           ]));
         }
+        if (past) { pastSetup(box, saved); stage.appendChild(box); return; }
         box.appendChild(el('p', { class: 'xlead', text: ar ? 'أسئلة من فصول المقرر كلها بنسبة حجمها، بين اختيار من متعدد وصح وخطأ. لكل سؤال دقيقة، ولا تظهر الإجابات إلا بعد التسليم.' : 'Questions from every chapter in proportion to its size, multiple choice and true or false. One minute per question; answers appear only after you hand in.' }));
         // question counts are set per course in courses.json (examSizes); courses from Operational Art and Design on use 20, 40, 100.
         // A count above the bank's size becomes the whole bank, so a short bank still offers a full-length exam.
@@ -470,6 +534,25 @@
           saveX(x); run(x);
         } }, [ar ? (saved ? 'ابدأ اختباراً جديداً' : 'ابدأ الاختبار') : (saved ? 'Start a new exam' : 'Start the exam')]))]));
         stage.appendChild(box);
+      }
+      // the Course 52 exam test before it starts: what it holds, its share of each chapter, and the start button
+      function pastSetup(box, saved) {
+        var pool = bank.questions.filter(function (q) { return secById[q.s] && secById[q.s].past; }).length;
+        box.appendChild(el('p', { class: 'xlead', text: ar
+          ? 'أسئلة تحديد اختبار الدورة (٥٢) في اختبار واحد بشكل الاختبار: الجزء الأول ' + nQ(pTF) + ' صح وخطأ، والجزء الثاني ' + nQ(pMC) + ' اختيار من متعدد، من الفصول كلها بوزنها في التحديد. لكل سؤال دقيقة، ولا تظهر الإجابات إلا بعد التسليم.'
+          : 'Last year\'s exam points in one test shaped like the exam: part 1 has ' + pTF + ' true or false questions, part 2 has ' + pMC + ' multiple choice questions, from every chapter by its weight in those points. One minute per question; answers appear only after you hand in.' }));
+        var chs = Object.keys(PT.per).sort(function (a, b) { return a - b; });
+        box.appendChild(el('ul', { class: 'xsplit', lang: N.UI, dir: ar ? 'rtl' : 'ltr' }, chs.map(function (k) {
+          return el('li', null, [el('span', { text: N.chNo(M, bank, k) }), el('b', { text: fmt(PT.per[k][0] + PT.per[k][1]) })]);
+        })));
+        box.appendChild(el('p', { class: 'xnote', text: ar
+          ? 'في كل محاولة ' + nQ(pTF + pMC) + ' من ' + fmt(pool) + '، والتي لا تظهر فيها تأتي في المحاولة التالية، فتمرّ عليها كلها في محاولتين. ولا يجتمع في المحاولة الواحدة سؤالان يكشف أحدهما جواب الآخر.'
+          : 'Each test holds ' + (pTF + pMC) + ' of the ' + pool + ' questions; those left out come in the next test, so two tests cover them all. No test holds two questions where one gives away the other\'s answer.' }));
+        box.appendChild(el('div', { class: 'acts' }, [fwd(el('button', { type: 'button', class: 'btn pri big', dir: ar ? 'rtl' : 'ltr', onclick: function () {
+          var d = pastDraw();
+          var x = { ids: d.ids, split: d.split, ans: {}, i: 0, start: Date.now(), end: Date.now() + pMin * 60000 };
+          saveX(x); run(x);
+        } }, [ar ? (saved ? 'ابدأ اختباراً جديداً' : 'ابدأ الاختبار') : (saved ? 'Start a new test' : 'Start the test')]))]));
       }
 
       function run(x) {
@@ -498,7 +581,7 @@
         stage.appendChild(bar); stage.appendChild(qbox); stage.appendChild(confirmBox); stage.appendChild(shade);
         var tEl = el('span', { class: 'xt', role: 'timer' }), cEl = el('span', { class: 'xc' });
         bar.appendChild(el('a', { class: 'qx', href: 'course.html?c=' + slug, 'aria-label': N.t('backCourse'), title: N.t('backCourse'), html: N.ICON.back }));
-        bar.appendChild(el('h1', { class: 'xh1 sr-only', text: ar ? 'محاكاة الاختبار' : 'Exam simulation' }));
+        bar.appendChild(el('h1', { class: 'xh1 sr-only', text: XT }));
         bar.appendChild(el('span', { class: 'xi', html: N.ICON.clock })); bar.appendChild(tEl); bar.appendChild(cEl);
         bar.appendChild(el('button', { type: 'button', class: 'btn xend', text: ar ? 'سلّم الاختبار' : 'Hand in', onclick: askEnd }));
         function tick() {
@@ -512,6 +595,7 @@
         function palette() {
           pal.innerHTML = '';
           x.ids.forEach(function (id, j) {
+            if (x.split != null && (j === 0 || j === x.split)) pal.appendChild(el('p', { class: 'xph', text: partName(j === 0 ? 1 : 2) }));
             var fl = F.has(id);
             pal.appendChild(el('button', { type: 'button', class: 'xp' + (x.ans[j] != null ? ' done' : '') + (j === x.i ? ' cur' : '') + (fl ? ' flag' : ''), 'aria-label': (ar ? 'السؤال ' : 'Question ') + fmt(j + 1) + (fl ? (ar ? '، معلَّم' : ', flagged') : ''), 'aria-current': j === x.i ? 'true' : null, text: fmt(j + 1), onclick: function () { go(j); } }));
           });
@@ -549,8 +633,10 @@
           body.appendChild(el('div', { class: 'qmain' }, [
             el('div', { class: 'qhead' }, [el('div', { class: 'qtags' }, [
               el('span', { class: 'qtype', lang: N.UI, dir: 'auto', text: (ar ? 'السؤال ' + fmt(x.i + 1) + ' من ' + fmt(x.ids.length) : 'Question ' + (x.i + 1) + ' of ' + x.ids.length) + ' · ' + qKind(tf) }),
-              el('span', { class: 'qtopic', lang: N.UI, dir: 'auto', text: N.secT(secById[q.s]) }),
-              secById[q.s] && secById[q.s].past ? pastTag() : null
+              // in the Course 52 exam test every question is from last year's exam points: the topic name and the gold
+              // tag would say the same thing on each one, and on a phone they would cut the question's number short
+              past ? null : el('span', { class: 'qtopic', lang: N.UI, dir: 'auto', text: N.secT(secById[q.s]) }),
+              !past && secById[q.s] && secById[q.s].past ? pastTag() : null
             ]), qtools(q, false, palette)]),
             qh, list
           ]));
@@ -587,23 +673,25 @@
 
       function submit(x, timeUp) {
         clearInterval(timer); dropX(); keyH = null; focusMode(false); refit = null;
-        var total = x.ids.length, right = 0, byCh = {}, missed = [];
+        var total = x.ids.length, right = 0, byCh = {}, missed = [], byKind = { tf: { n: 0, r: 0 }, mc: { n: 0, r: 0 } };
         x.ids.forEach(function (id, j) {
           var q = qById[id], k = x.ans[j], ok = k === rightIndex(q), ch = secById[q.s].ch;
           byCh[ch] = byCh[ch] || { n: 0, r: 0 }; byCh[ch].n++;
+          byKind[q.t].n++; if (ok) byKind[q.t].r++;
           if (ok) { right++; byCh[ch].r++; } else missed.push({ q: q, k: k });
           if (k != null) N.record(slug, q.id, q.t === 'tf' ? String(k === 0) : String(k), ok); // answered questions count towards progress and review
         });
-        var v = right / total * 100, used = Math.min(x.end, Date.now()) - x.start;
-        N.saveExam(slug, right, total); // «my readiness» on the course page shows the last simulation
+        var v = right / total * 100, used = Math.min(x.end, Date.now()) - x.start, allowed = Math.round((x.end - x.start) / 60000);
+        // «my readiness» on the course page shows the last simulation; the Course 52 exam card its own last test
+        N.saveExam(slug, right, total, past ? 2 : 1);
         stage.innerHTML = '';
         window.scrollTo({ top: 0 });
         var g = grade(v);
         var res = el('section', { class: 'card summary', 'aria-live': 'polite' }, [
-          el('p', { class: 'muted', style: 'margin:0', text: timeUp ? (ar ? 'انتهى الوقت وسُلّم الاختبار تلقائياً' : 'Time is up; the exam was handed in') : (ar ? 'نتيجة محاكاة الاختبار' : 'Exam simulation result') }),
+          el('p', { class: 'muted', style: 'margin:0', text: timeUp ? (ar ? 'انتهى الوقت وسُلّم الاختبار تلقائياً' : 'Time is up; the exam was handed in') : past ? (ar ? 'نتيجة ' + PASTNAME : 'Result: ' + PASTNAME) : (ar ? 'نتيجة محاكاة الاختبار' : 'Exam simulation result') }),
           el('div', { class: 'score', text: pct(v) }),
           el('p', { style: 'margin:4px 0 0', text: ar ? fmt(right) + ' صحيحة من ' + fmt(total) + ' · يعادل «' + g + '» في سلّم التقديرات' : right + ' right out of ' + total + ' · equal to “' + g + '” on the grade scale' }),
-          el('p', { class: 'muted', style: 'margin:4px 0 0', text: ar ? 'استغرقت ' + clock(used) + ' من ' + mins(total) : 'Time used ' + clock(used) + ' of ' + mins(total) })
+          el('p', { class: 'muted', style: 'margin:4px 0 0', text: ar ? 'استغرقت ' + clock(used) + ' من ' + mins(allowed) : 'Time used ' + clock(used) + ' of ' + mins(allowed) })
         ]);
         stage.appendChild(res);
         var tb = el('table', { class: 'xch' }, [el('thead', null, [el('tr', null, [el('th', { text: ar ? 'الفصل' : 'Chapter' }), el('th', { class: 'n', text: ar ? 'الصحيحة' : 'Right' }), el('th', { class: 'n', text: ar ? 'النسبة' : 'Score' })])])]);
@@ -614,6 +702,17 @@
         });
         tb.appendChild(tbody);
         stage.appendChild(el('section', { class: 'card xresult' }, [el('h2', { class: 'h-font', text: ar ? 'حسب الفصول' : 'By chapter' }), el('div', { class: 'tblwrap' }, [tb])]));
+        // the Course 52 exam test: the two parts, as the exam paper has them
+        if (past) {
+          var tk = el('tbody');
+          ['tf', 'mc'].forEach(function (t, i) {
+            var c = byKind[t]; if (!c.n) return;
+            tk.appendChild(el('tr', { class: c.r / c.n < 0.8 ? 'weak' : null }, [el('td', { text: partName(i + 1) }), el('td', { class: 'n', text: fmt(c.r) + ' / ' + fmt(c.n) }), el('td', { class: 'n', text: pct(c.r / c.n * 100) })]));
+          });
+          stage.appendChild(el('section', { class: 'card xresult' }, [el('h2', { class: 'h-font', text: ar ? 'حسب الجزء' : 'By part' }), el('div', { class: 'tblwrap' }, [
+            el('table', { class: 'xch' }, [el('thead', null, [el('tr', null, [el('th', { text: ar ? 'الجزء' : 'Part' }), el('th', { class: 'n', text: ar ? 'الصحيحة' : 'Right' }), el('th', { class: 'n', text: ar ? 'النسبة' : 'Score' })])]), tk])
+          ])]));
+        }
         if (missed.length) {
           var ul = el('ol', { class: 'xmiss', dir: 'rtl', lang: 'ar' });
           missed.forEach(function (m) {
@@ -623,6 +722,8 @@
               el('p', { class: 'xa bad', text: m.k == null ? 'لم تُجب' : 'إجابتك: (' + LET[m.k] + ') ' + opts[m.k] }),
               el('p', { class: 'xa good', text: 'الصحيحة: (' + LET[ri] + ') ' + opts[ri] }),
               el('p', { class: 'xe' }, N.marked(q.e)),
+              // the Course 52 exam test: why the option chosen is wrong, from the bank's note on it
+              past && !tf && m.k != null && q.n && q.n[m.k] ? el('p', { class: 'xn' }, [el('b', { text: '(' + LET[m.k] + ') ' }), q.n[m.k]]) : null,
               el('p', { class: 'ref', html: N.ICON.book }, [q.r]),
               el('a', { class: 'qrep', lang: N.UI, dir: 'auto', href: repHref(q, m.k), target: '_blank', rel: 'noopener', html: N.ICON.report }, [ar ? 'أبلغ عن خطأ في هذا السؤال' : 'Report an error in this question'])
             ]));
@@ -632,7 +733,13 @@
             ul
           ]));
         }
-        stage.appendChild(el('div', { class: 'acts xacts' }, [
+        stage.appendChild(el('div', { class: 'acts xacts' }, past ? [
+          // a new test brings back the questions this one left out
+          el('a', { class: 'btn pri big', href: 'quiz.html?c=' + slug + '&mode=past', text: ar ? 'محاولة جديدة' : 'New attempt' }),
+          el('a', { class: 'btn big', href: 'quiz.html?c=' + slug + '&mode=mistakes', text: ar ? 'مراجعة الأخطاء' : 'Mistakes review' }),
+          el('a', { class: 'btn big', href: 'quiz.html?c=' + slug + '&mode=exam', text: ar ? 'التالي: محاكاة الاختبار' : 'Next: exam simulation' }),
+          el('a', { class: 'btn big', href: 'course.html?c=' + slug, text: N.t('backCourse') })
+        ] : [
           el('a', { class: 'btn pri big', href: 'quiz.html?c=' + slug + '&mode=exam', text: ar ? 'اختبار جديد' : 'New exam' }),
           el('a', { class: 'btn big', href: 'quiz.html?c=' + slug + '&mode=mistakes', text: ar ? 'مراجعة الأخطاء' : 'Mistakes review' }),
           el('a', { class: 'btn big', href: 'course.html?c=' + slug, text: N.t('backCourse') })

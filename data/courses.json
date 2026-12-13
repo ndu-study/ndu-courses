@@ -756,6 +756,18 @@
      "shape": "landscape"
     },
     {
+     "key": "full",
+     "ar": "مراجعة شاملة للفصول الخمسة",
+     "en": "Comprehensive review of the five chapters",
+     "dar": "الفصول الخمسة في ١٣ صفحة بنص الكراس، فصلاً فصلاً ببنوده وأشكاله: من فن الحرب ومستوياته إلى توجيهات تخطيط القائد.",
+     "den": "All five chapters in 13 pages in the booklet's own words, chapter by chapter with its paragraphs and figures: from the art of war and its levels to the commander's planning guidance.",
+     "href": "files/od/comprehensive-review.pdf",
+     "thumb": "assets/img/thumb-comprehensive-review.webp",
+     "pages": 13,
+     "mb": 0.95,
+     "shape": "landscape"
+    },
+    {
      "key": "disc",
      "ar": "متطلبات حلقات النقاش",
      "en": "Discussion seminar requirements",
