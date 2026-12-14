@@ -1210,5 +1210,20 @@
 "New attempt": "Nouvelle tentative",
 "Comprehensive review of the five chapters": "Révision complète des cinq chapitres",
 "All five chapters in {0} pages in the booklet's own words, chapter by chapter with its paragraphs and figures: from the art of war and its levels to the commander's planning guidance.": "Les cinq chapitres en {0} pages, dans les termes mêmes du livret, chapitre par chapitre avec ses paragraphes et ses figures : de l'art de la guerre et de ses niveaux aux directives de planification du commandant.",
-"· Course {0} exam as one {1}-question test, and a comprehensive review of the five chapters": "· L'examen de la promotion {0} en un test de {1} questions, et une révision complète des cinq chapitres"
+"· Course {0} exam as one {1}-question test, and a comprehensive review of the five chapters": "· L'examen de la promotion {0} en un test de {1} questions, et une révision complète des cinq chapitres",
+"Mistakes review: all chapters": "Révision des erreurs : tous les chapitres",
+"Mistakes review: Chapter {0}": "Révision des erreurs : chapitre {0}",
+"Mistakes review: Unit {0}, Ch. {1}": "Révision des erreurs : unité {0}, chap. {1}",
+"Mistakes review: Economics, Ch. {0}": "Révision des erreurs : Économie, chap. {0}",
+"Mistakes review: Public Admin., Ch. {0}": "Révision des erreurs : Admin. publique, chap. {0}",
+"Mistakes review: IHL, Ch. {0}": "Révision des erreurs : DIH, chap. {0}",
+"Mistakes review: Military Media, Ch. {0}": "Révision des erreurs : Médias militaires, chap. {0}",
+"Review this chapter's mistakes ({0})": "Revoir les erreurs de ce chapitre ({0})",
+"Review this chapter's mistakes": "Revoir les erreurs de ce chapitre",
+"Review all chapters' mistakes ({0})": "Revoir les erreurs de tous les chapitres ({0})",
+"Nothing in this chapter is waiting for review. Well done.": "Rien n'attend de révision dans ce chapitre. Bravo.",
+"{0} waiting for review, from all chapters": "{0} en attente de révision, tous chapitres confondus",
+"{0} question": "{0} question",
+"· Mistakes review for each chapter on its own": "· Révision des erreurs de chaque chapitre séparément",
+"all chapters": "tous les chapitres"
 }

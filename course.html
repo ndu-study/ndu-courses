@@ -6,10 +6,10 @@
 <meta name="theme-color" content="#0A4644">
 <title>صفحة المقرر — مكتبة المقررات</title>
 <link rel="icon" href="assets/img/crest-color.png">
-<link rel="stylesheet" href="css/site.css?v=20261213c">
+<link rel="stylesheet" href="css/site.css?v=20261214a">
 <script src="js/config.js"></script>
-<script src="js/app.js?v=20261213c"></script>
-<script src="js/plan.js?v=20261213c"></script>
+<script src="js/app.js?v=20261214a"></script>
+<script src="js/plan.js?v=20261214a"></script>
 </head>
 <body>
 <header id="top"></header>
@@ -124,6 +124,9 @@
       var map = rr[0], R = rr[1], info = rr[2], plan = rr[3], F = rr[4], LX = rr[5], LP = rr[6];
       var st = bank ? N.stats(bank, map) : null;
       var openN = bank ? bank.questions.filter(function (q) { return R.open(q.id); }).length : 0;
+      // and per chapter, for the «review this chapter's mistakes» row in each chapter
+      var openBy = {};
+      if (bank) bank.questions.forEach(function (q) { if (R.open(q.id)) { var k = String(st.bySec[q.s].sec.ch); openBy[k] = (openBy[k] || 0) + 1; } });
       var flagN = F ? F.ids().filter(function (id) { return bank.questions.some(function (q) { return q.id === id; }); }).length : 0;
       loading.remove();
       if (!bank) return noBank(main, info, plan);
@@ -193,6 +196,11 @@
         topics.appendChild(el('li', null, [el('a', { href: 'quiz.html?c=' + slug + '&mode=chapter&ch=' + k, style: 'background:var(--mint-faint);font-weight:700;color:var(--teal-ink)' }, [
           el('span', { text: ar ? 'اختبار الفصل كاملاً' : 'Full chapter test' }), el('span', { class: 'tc', text: fmt(c.total) + ' ' + (ar ? qNoun(c.total) : 'questions') })
         ])]));
+        // the mistakes of this chapter alone, while it has any (they never mix with another chapter's)
+        var ko = openBy[k] || 0;
+        if (ko) topics.appendChild(el('li', null, [el('a', { class: 'rvch', href: 'quiz.html?c=' + slug + '&mode=mistakes&ch=' + k }, [
+          el('span', { text: ar ? 'راجع أخطاء هذا الفصل' : 'Review this chapter\'s mistakes' }), el('span', { class: 'tc', text: ar ? N.countAr(ko, 'q') : ko + (ko === 1 ? ' question' : ' questions') })
+        ])]));
         chl.appendChild(el('li', null, [el('details', null, [
           el('summary', null, [
             el('div', { class: 'chrow' }, [el('span', { class: 'n', text: chName(k) }), el('span', { class: 'st ' + state, text: stText })]),
@@ -249,7 +257,7 @@
             bigMode('quiz.html?c=' + slug + '&mode=exam', N.ICON.clock, ar ? 'محاكاة الاختبار' : 'Exam simulation',
               ar ? 'بمؤقت، والنتيجة في النهاية' : 'Timed; results at the end'),
             bigMode('quiz.html?c=' + slug + '&mode=mistakes', N.ICON.redo, ar ? 'مراجعة الأخطاء' : 'Mistakes review',
-              openN ? (ar ? N.countAr(openN, 'q') + (openN === 1 ? ' ينتظر' : openN === 2 ? ' ينتظران' : ' تنتظر') + ' المراجعة' : openN + ' waiting for review') : (ar ? 'لا شيء ينتظر المراجعة' : 'Nothing waiting'), openN),
+              openN ? (ar ? N.countAr(openN, 'q') + (openN === 1 ? ' ينتظر' : openN === 2 ? ' ينتظران' : ' تنتظر') + ' المراجعة من الفصول كلها' : openN + ' waiting for review, from all chapters') : (ar ? 'لا شيء ينتظر المراجعة' : 'Nothing waiting'), openN),
             bigMode('quiz.html?c=' + slug + '&mode=flagged', N.ICON.flag, ar ? 'أسئلتي المعلَّمة' : 'My flagged questions',
               flagN ? (ar ? (flagN === 1 ? 'سؤال واحد علّمته لتعود إليه' : flagN === 2 ? 'سؤالان علّمتهما لتعود إليهما' : N.countAr(flagN, 'q') + ' علّمتها لتعود إليها') : flagN + (flagN === 1 ? ' question' : ' questions') + ' you flagged') : (ar ? 'علّم أي سؤال لتجده هنا' : 'Flag any question to find it here'), flagN, 'gold'),
             bigMode('search.html?c=' + slug, N.ICON.search, ar ? 'ابحث في الأسئلة' : 'Search the questions',

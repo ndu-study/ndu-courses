@@ -6,9 +6,9 @@
 <meta name="theme-color" content="#0A4644">
 <title>بنك الأسئلة — مكتبة المقررات</title>
 <link rel="icon" href="assets/img/crest-color.png">
-<link rel="stylesheet" href="css/site.css?v=20261213c">
+<link rel="stylesheet" href="css/site.css?v=20261214a">
 <script src="js/config.js"></script>
-<script src="js/app.js?v=20261213c"></script>
+<script src="js/app.js?v=20261214a"></script>
 </head>
 <body>
 <header id="top"></header>
@@ -115,7 +115,9 @@
     var bySec = {}; bank.questions.forEach(function (q) { (bySec[q.s] = bySec[q.s] || []).push(q); });
     var st = N.stats(bank, map);
     var title = '', sub = '', queue = [], nextSec = null, curSec = null, curCh = null;
-    var rv = null; // mistakes review session: { streak: {id: 0..2}, total, mastered, openAll }
+    var rv = null; // mistakes review session: { streak: {id: 0..2}, total, mastered, openAll, ch }
+    // the questions waiting for review in chapter k (every chapter when k is null)
+    function openIn(k) { return bank.questions.filter(function (q) { return R.open(q.id) && (k == null || String(secById[q.s].ch) === String(k)); }); }
 
     var PASTNAME = ar ? 'اختبار تحديد الدورة (٥٢)' : 'Course 52 exam: full test';
     var PT = bank.pastTest, pTF = 0, pMC = 0, KEYQ = 'ndu.pastq.' + slug, PQ = null; // PQ: the test under way
@@ -185,12 +187,15 @@
       queue = balanced(20);
       title = ar ? 'عيّنة متوازنة' : 'Balanced sample'; sub = ar ? '٢٠ سؤالاً من مواضيع المقرر كلها بنسبة حجمها' : '20 questions across all topics, in proportion to their size';
     } else if (mode === 'mistakes') {
-      // up to 20 questions waiting for review; each one comes back in the session until it is answered right twice in a row
-      var open = bank.questions.filter(function (q) { return R.open(q.id); });
+      // up to 20 questions waiting for review; each one comes back in the session until it is answered right twice in a row.
+      // With &ch=<k> (after a quiz in a chapter, and the row in each chapter of the course page) only that chapter's
+      // mistakes, so those of one chapter never mix with another's; without it, those of every chapter together.
+      var rch = N.qs('ch'); if (!bank.chapters[rch]) rch = null;
+      var open = openIn(rch);
       queue = shuffle(open).slice(0, 20);
-      rv = { streak: {}, total: queue.length, mastered: 0, openAll: open.length };
+      rv = { streak: {}, total: queue.length, mastered: 0, openAll: open.length, ch: rch };
       queue.forEach(function (q) { rv.streak[q.id] = R.streak(q.id); });
-      title = ar ? 'مراجعة الأخطاء' : 'Mistakes review';
+      title = rch ? (ar ? 'مراجعة أخطاء ' + N.chNo(M, bank, rch) : 'Mistakes review: ' + N.chNo(M, bank, rch)) : (ar ? 'مراجعة أخطاء الفصول كلها' : 'Mistakes review: all chapters');
       sub = ar ? 'يعود كل سؤال حتى تجيب عنه إجابتين صحيحتين متتاليتين' : 'Each question comes back until you answer it right twice in a row';
     } else if (mode === 'flagged') {
       queue = bank.questions.filter(function (q) { return F.has(q.id); });
@@ -243,11 +248,14 @@
 
     if (!queue.length && mode !== 'past') {
       stage.innerHTML = '';
-      var fl = mode === 'flagged';
+      var fl = mode === 'flagged', inCh = !fl && rv && rv.ch, elsewhere = inCh ? openIn(null).length : 0;
       stage.appendChild(el('div', { class: 'card summary' }, [
-        el('p', { style: 'margin:0;font-size:18px;font-weight:700', text: fl ? (ar ? 'لم تعلّم أي سؤال بعد.' : 'You have not flagged any question yet.') : (ar ? 'لا توجد أسئلة تنتظر المراجعة. أحسنت.' : 'Nothing is waiting for review. Well done.') }),
+        el('p', { style: 'margin:0;font-size:18px;font-weight:700', text: fl ? (ar ? 'لم تعلّم أي سؤال بعد.' : 'You have not flagged any question yet.') : inCh ? (ar ? 'لا أخطاء تنتظر المراجعة في هذا الفصل. أحسنت.' : 'Nothing in this chapter is waiting for review. Well done.') : (ar ? 'لا توجد أسئلة تنتظر المراجعة. أحسنت.' : 'Nothing is waiting for review. Well done.') }),
         el('p', { class: 'muted', style: 'margin:6px 0 0', text: fl ? (ar ? 'اضغط «علّم» أعلى أي سؤال، وتجده هنا متى عدت.' : 'Press the Flag button at the top of any question and you will find it here.') : (ar ? 'كل سؤال تخطئ فيه يُضاف هنا تلقائياً.' : 'Every question you get wrong is added here automatically.') }),
-        el('div', { class: 'acts' }, [nextBtn(nextAct()), el('a', { class: 'btn big', href: 'course.html?c=' + slug, text: N.t('backCourse') })])
+        el('div', { class: 'acts' }, [nextBtn(nextAct()),
+          // the other chapters may still hold some
+          elsewhere ? el('a', { class: 'btn big', href: 'quiz.html?c=' + slug + '&mode=mistakes', text: ar ? 'راجع أخطاء الفصول كلها (' + fmt(elsewhere) + ')' : 'Review all chapters\' mistakes (' + elsewhere + ')' }) : null,
+          el('a', { class: 'btn big', href: 'course.html?c=' + slug, text: N.t('backCourse') })])
       ]));
       return;
     }
@@ -415,7 +423,7 @@
       var acts = [el('a', { class: 'btn big', href: 'course.html?c=' + slug, text: N.t('backCourse') })];
       var kids, left = rv ? rv.openAll - rv.mastered : 0;
       // the main button: another review round while mistakes remain, otherwise the next quiz
-      if (rv && left > 0) acts.unshift(fwd(el('a', { class: 'btn pri big next', dir: ar ? 'rtl' : 'ltr', href: 'quiz.html?c=' + slug + '&mode=mistakes' }, [el('span', { text: ar ? 'جولة مراجعة أخرى (' + fmt(left) + ')' : 'Another review round (' + left + ')' })])));
+      if (rv && left > 0) acts.unshift(fwd(el('a', { class: 'btn pri big next', dir: ar ? 'rtl' : 'ltr', href: 'quiz.html?c=' + slug + '&mode=mistakes' + (rv.ch ? '&ch=' + rv.ch : '') }, [el('span', { text: ar ? 'جولة مراجعة أخرى (' + fmt(left) + ')' : 'Another review round (' + left + ')' })])));
       else acts.unshift(nextBtn(nextAct()));
       if (rv) {
         if (left > 0) acts.splice(1, 0, el('a', { class: 'btn big', href: nextAct().href, text: nextAct().text }));
@@ -426,7 +434,12 @@
           el('p', { class: 'muted', style: 'margin:4px 0 0', text: left > 0 ? (ar ? 'بقي في قائمة المراجعة ' + nQ(left) + '.' : left + ' still on the review list.') : (ar ? 'قائمة المراجعة فارغة.' : 'The review list is empty.') })
         ];
       } else {
-        if (wrongList.length) acts.push(el('a', { class: 'btn big', href: 'quiz.html?c=' + slug + '&mode=mistakes', text: ar ? 'راجع أخطائي' : 'Review my mistakes' }));
+        // after a topic or a full chapter test, the mistakes of that chapter only (with any it still held from before);
+        // after a round across the course (sample, random order, flagged), those of every chapter
+        var hc = mode === 'topic' && curSec ? String(secById[curSec].ch) : mode === 'chapter' ? String(curCh) : null;
+        var hn = hc ? openIn(hc).length : 0;
+        if (hn) acts.push(el('a', { class: 'btn big', href: 'quiz.html?c=' + slug + '&mode=mistakes&ch=' + hc, text: ar ? 'راجع أخطاء هذا الفصل (' + fmt(hn) + ')' : 'Review this chapter\'s mistakes (' + hn + ')' }));
+        else if (!hc && wrongList.length) acts.push(el('a', { class: 'btn big', href: 'quiz.html?c=' + slug + '&mode=mistakes', text: ar ? 'راجع أخطائي' : 'Review my mistakes' }));
         kids = [
           el('p', { class: 'muted', style: 'margin:0', text: ar ? 'نتيجتك في هذه الجولة' : 'Your result this round' }),
           el('div', { class: 'score', text: pct(right / n * 100) }),
