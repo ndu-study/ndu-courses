@@ -97,7 +97,8 @@
     'كلاوزفيتز': 'Clausewitz', 'الاحتكاك': 'Friction', 'صن تزو': 'Sun Tzu', 'الحرب الهجينة': 'Hybrid warfare',
     'الردع': 'Deterrence', 'العقيدة العسكرية': 'Military doctrine', 'الغايات والوسائل': 'Ends and means', 'الاستراتيجية الكبرى': 'Grand strategy',
     'التخطيط الاستراتيجي': 'Strategic planning', 'إدارة المخاطر': 'Risk management', 'الميزانية': 'Budget', 'الحوكمة': 'Governance',
-    'خطة البحث': 'Research plan', 'المناقشة': 'Thesis defence', 'التوصيات': 'Recommendations'
+    'خطة البحث': 'Research plan', 'المناقشة': 'Thesis defence', 'التوصيات': 'Recommendations',
+    'السيطرة الجوية': 'Control of the air', 'الاستهداف': 'Targeting', 'ورقة الموقف': 'Position paper', 'الدفاع الجوي': 'Air defence'
   };
   function gloss(w) { return LANG === 'ar' ? w : GLOSS[w] || w; }
   function setLang(l) { try { localStorage.setItem('ndu.lang', l); } catch (e) {} location.reload(); }

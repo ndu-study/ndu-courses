@@ -417,6 +417,8 @@ html[lang=en] .psem-h h2{font-size:21px}
 .about h3{margin:0 0 8px;font-size:20px;color:var(--deep);line-height:1.45}
 html[lang=en] .about h3{font-size:17px}
 .about-main,.about-assess{padding:18px 20px}
+.about .about-grid.one{grid-template-columns:minmax(0,1fr)}
+.about-main>:last-child{margin-bottom:0}
 .about-p{margin:0;font-size:16px;line-height:1.9}
 .facts{list-style:none;margin:12px 0 16px;padding:0;display:flex;flex-wrap:wrap;gap:6px}
 .facts li{font-size:13px;font-weight:700;line-height:1.5;padding:3px 10px;border-radius:999px;background:var(--mint-soft);color:var(--teal-ink)}

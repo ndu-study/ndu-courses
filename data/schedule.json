@@ -46,6 +46,7 @@
   "jcap": {
    "ar": "القدرات العسكرية في العمليات المشتركة",
    "id": "c10",
+   "slug": "mc",
    "color": "#00703B",
    "en": "Military Capabilities in Joint Operations",
    "fr": "Capacités militaires dans les opérations interarmées"
@@ -53,6 +54,7 @@
   "air": {
    "ar": "القدرات العسكرية للقوات الجوية",
    "id": "c10",
+   "slug": "mc",
    "color": "#1F5FA8",
    "en": "Air Force Military Capabilities",
    "fr": "Capacités militaires de l'armée de l'air"
@@ -60,6 +62,7 @@
   "ad": {
    "ar": "القدرات العسكرية لقوات الدفاع الجوي",
    "id": "c10",
+   "slug": "mc",
    "color": "#6B3FA0",
    "en": "Air Defence Forces Military Capabilities",
    "fr": "Capacités militaires des forces de défense aérienne"

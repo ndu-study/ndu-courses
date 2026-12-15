@@ -797,7 +797,28 @@
    "ar": "القدرات العسكرية في العمليات المشتركة",
    "en": "Military Capabilities in Joint Operations",
    "h": 7,
-   "s": 3
+   "s": 3,
+   "slug": "mc",
+   "code": "MMS-MC-760",
+   "info": "data/mc-info.json",
+   "searchEx": {
+    "ar": "مثل: السيطرة الجوية",
+    "en": "e.g. السيطرة الجوية (control of the air)"
+   },
+   "files": [
+    {
+     "key": "disc",
+     "ar": "متطلبات حلقات النقاش",
+     "en": "Discussion seminar requirements",
+     "dar": "الوحدات الإحدى عشرة بدروسها وساعاتها، ومحاور كل درس بنص التوجيهات مع صفحاتها في كراسات الوحدات الخمس الأولى، والقراءات الإضافية، وبنود تقييم النقاش، وورقة الموقف وقالبها.",
+     "den": "All eleven units with their lessons and hours, each lesson’s discussion points in the guidelines’ own words with their pages in the first five unit booklets, the additional readings, the discussion assessment criteria, and the position paper with its template.",
+     "href": "files/mc/discussion-requirements.pdf",
+     "thumb": "assets/img/mc-thumb-discussion-requirements.webp",
+     "pages": 9,
+     "mb": 3.9,
+     "shape": "portrait"
+    }
+   ]
   },
   {
    "id": "c11",

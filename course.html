@@ -6,10 +6,10 @@
 <meta name="theme-color" content="#0A4644">
 <title>صفحة المقرر — مكتبة المقررات</title>
 <link rel="icon" href="assets/img/crest-color.png">
-<link rel="stylesheet" href="css/site.css?v=20261214a">
+<link rel="stylesheet" href="css/site.css?v=20261215a">
 <script src="js/config.js"></script>
-<script src="js/app.js?v=20261214a"></script>
-<script src="js/plan.js?v=20261214a"></script>
+<script src="js/app.js?v=20261215a"></script>
+<script src="js/plan.js?v=20261215a"></script>
 </head>
 <body>
 <header id="top"></header>
@@ -58,7 +58,7 @@
     hero.appendChild(el('div', { class: 'eyebrow' }, [el('span', { class: 'pill-mint', text: ar ? sem.ar : sem.en }), el('span', { class: 'code', dir: 'ltr', text: M.code })]));
     hero.appendChild(el('h1', { class: 'h-font', id: 'c-h1', text: ar ? M.ar : M.en }));
     if (ar) hero.appendChild(el('p', { class: 'alt', lang: 'en', text: M.en }));
-    bookChip = el('li', { text: ar ? M.book.ar : M.book.en });
+    bookChip = M.book ? el('li', { text: ar ? M.book.ar : M.book.en }) : null; // a course page with no book named shows hours and weight only
     chips = el('ul', { class: 'chips' }, [
       el('li', { text: N.t('hoursAcad')(M.h) }),
       el('li', { text: N.pct2(M.h / C.total * 100) + ' ' + N.t('ofGpa') }),
@@ -434,8 +434,11 @@
 
   /* a course with no question bank (graduation research): deadlines, then about, then files */
   function noBank(main, info, plan) {
-    if (info && info.deadlines) main.appendChild(deadlines(info));
-    N.localNote(main);
+    if (info && info.deadlines) { main.appendChild(deadlines(info)); N.localNote(main); }
+    else { // no deadlines card to lift into the hero, and nothing here keeps progress: the page starts below a short hero
+      main.classList.remove('lift');
+      var hs = document.querySelector('section.hero'); if (hs) hs.classList.add('short');
+    }
     if (info) main.appendChild(about(info, plan));
     var sec = el('section', { class: 'sec', 'aria-labelledby': 'h-mat' }, [
       el('h2', { class: 'h-font', id: 'h-mat', text: ar ? 'مواد المقرر' : 'Course materials' }),
@@ -521,8 +524,14 @@
       el('h3', { class: 'h-font', text: ar ? 'نبذة' : 'Overview' }),
       el('p', { class: 'about-p', text: L(I.about) }),
       el('ul', { class: 'facts' }, facts.map(function (f) { return el('li', { text: f }); })),
-      el('h3', { class: 'h-font', text: ar ? 'استراتيجية التدريس' : 'How the course is taught' }),
-      el('ul', { class: 'methods' }, I.methods.map(function (m) { return el('li', null, [el('b', { text: L(m) }), el('span', { text: L(m.d) })]); }))
+      I.methods ? el('h3', { class: 'h-font', text: ar ? 'استراتيجية التدريس' : 'How the course is taught' }) : null,
+      I.methods ? el('ul', { class: 'methods' }, I.methods.map(function (m) { return el('li', null, [el('b', { text: L(m) }), el('span', { text: L(m.d) })]); })) : null
+    ]);
+    // an overview and nothing more, as the author chose for a course: the one card across the row, then its source
+    if (!I.assessment) return el('section', { class: 'sec about', 'aria-labelledby': 'h-about' }, [
+      el('h2', { class: 'h-font', id: 'h-about', text: ar ? 'عن المقرر' : 'About the course' }),
+      el('div', { class: 'about-grid one' }, [left]),
+      el('p', { class: 'src', text: (ar ? 'المصدر: ' : 'Source: ') + L(I.source) })
     ]);
     var P100 = function (v) { return fmt(v) + (ar ? '٪' : '%'); };
     var bar = el('div', { class: 'astack', role: 'img', 'aria-label': I.assessment.map(function (a) { return L(a) + ' ' + P100(a.pct); }).join(ar ? '، ' : ', ') },

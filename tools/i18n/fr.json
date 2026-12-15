@@ -1225,5 +1225,14 @@
 "{0} waiting for review, from all chapters": "{0} en attente de révision, tous chapitres confondus",
 "{0} question": "{0} question",
 "· Mistakes review for each chapter on its own": "· Révision des erreurs de chaque chapitre séparément",
-"all chapters": "tous les chapitres"
+"all chapters": "tous les chapitres",
+"{0} is a Semester {1} course of the Master of Military Sciences programme. It sets out the basics of the forces in joint operations and how each force is used, since the way each force is employed decides whether the mission succeeds or falters. It prepares you to work in joint forces and to know the best use of military capabilities in the working environment, and the limits and constraints on employing them, across eleven units: the air force, air defence forces, air and space forces, joint land forces, joint naval forces, strategic missile forces, joint electromagnetic and cyber activities, joint information operations, the National Guard, the Border Guard and joint special forces, followed by a position paper prepared by the academic teams.": "{0} est un cours du semestre {1} du programme de master en sciences militaires. Il expose les fondements des forces dans les opérations interarmées et la manière d'employer chacune d'elles, car l'emploi de chaque force décide de la réussite ou de l'échec de la mission. Il vous prépare à travailler au sein de forces interarmées et à connaître le meilleur emploi des capacités militaires dans l'environnement de travail, ainsi que les limites et les contraintes de leur emploi, à travers onze unités : l'armée de l'air, les forces de défense aérienne, les forces aériennes et spatiales, les forces terrestres interarmées, les forces navales interarmées, les forces de missiles stratégiques, les activités électromagnétiques et cyber interarmées, les opérations d'information interarmées, la Garde nationale, les gardes-frontières et les forces spéciales interarmées, suivies d'une note de position préparée par les équipes pédagogiques.",
+"{0} course guidelines for the academic year {1} AH ({2}–{3}).": "Directives du cours {0} pour l'année universitaire {1} H ({2}–{3}).",
+"All eleven units with their lessons and hours, each lesson’s discussion points in the guidelines’ own words with their pages in the first five unit booklets, the additional readings, the discussion assessment criteria, and the position paper with its template.": "Les onze unités avec leurs leçons et leurs heures, les points de discussion de chaque leçon dans les termes mêmes des directives avec leurs pages dans les livrets des cinq premières unités, les lectures complémentaires, les critères d'évaluation de la discussion, ainsi que la note de position et son modèle.",
+"Control of the air": "Maîtrise de l'air",
+"Targeting": "Ciblage",
+"Position paper": "Note de position",
+"Air defence": "Défense aérienne",
+"File": "Fichier",
+"e.g. {0} (control of the air)": "ex. {0} (maîtrise de l'air)"
 }
