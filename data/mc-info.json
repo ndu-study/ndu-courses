@@ -1,10 +1,224 @@
 {
  "source": {
-  "ar": "توجيهات مقرر القدرات العسكرية في العمليات المشتركة للعام الأكاديمي ١٤٤٨هـ (٢٠٢٦–٢٠٢٧م).",
-  "en": "Military Capabilities in Joint Operations course guidelines for the academic year 1448 AH (2026–2027)."
+  "ar": "توجيهات مقرر القدرات العسكرية في العمليات المشتركة للعام الأكاديمي ١٤٤٨هـ (٢٠٢٦–٢٠٢٧م)، كما وردت في ملف «متطلبات حلقات النقاش».",
+  "en": "Military Capabilities in Joint Operations course guidelines for the academic year 1448 AH (2026–2027), as set out in the discussion seminar requirements file."
  },
  "about": {
   "ar": "القدرات العسكرية في العمليات المشتركة من مقررات الفصل الأكاديمي الثالث في برنامج ماجستير العلوم العسكرية، ويوضح أساسيات القوات في العمليات المشتركة وكيفية استخدام كل قوة منها، فتوظيف كل قوة يحدد نجاح المهمة أو تعثرها. ويهدف إلى تأهيل الدارس للعمل في القوات المشتركة، ومعرفة الاستخدام الأمثل للقدرات العسكرية في بيئة العمل وقيود توظيفها ومحدداته، وذلك في إحدى عشرة وحدة: القوة الجوية، وقوة الدفاع الجوي، وقوة الجو والفضاء، والقوة البرية المشتركة، والقوة البحرية المشتركة، وقوة الصواريخ الإستراتيجية، والأنشطة الكهرومغناطيسية والسيبرانية المشتركة، وعمليات المعلومات المشتركة، والحرس الوطني، وحرس الحدود، والقوات الخاصة المشتركة، تليها ورقة موقف تعدّها الفرق الأكاديمية.",
   "en": "Military Capabilities in Joint Operations is a Semester 3 course of the Master of Military Sciences programme. It sets out the basics of the forces in joint operations and how each force is used, since the way each force is employed decides whether the mission succeeds or falters. It prepares you to work in joint forces and to know the best use of military capabilities in the working environment, and the limits and constraints on employing them, across eleven units: the air force, air defence forces, air and space forces, joint land forces, joint naval forces, strategic missile forces, joint electromagnetic and cyber activities, joint information operations, the National Guard, the Border Guard and joint special forces, followed by a position paper prepared by the academic teams."
- }
+ },
+ "assessment": [
+  {
+   "k": "exam",
+   "pct": 60,
+   "ar": "الاختبار التحريري",
+   "en": "Written exam",
+   "note": {
+    "ar": "يقيس مستوى المعرفة والفهم في محتوى الوحدات الثالثة والرابعة والخامسة: قوة الجو والفضاء، والقوة البرية المشتركة، والقوة البحرية المشتركة.",
+    "en": "It measures knowledge and understanding of the content of Units 3, 4 and 5: air and space forces, joint land forces and joint naval forces."
+   }
+  },
+  {
+   "k": "disc",
+   "pct": 40,
+   "ar": "استراتيجية المناقشة",
+   "en": "Discussion",
+   "note": {
+    "ar": "يُقيَّم الدارس خلال ٤٨ ساعة نقاش فعلية في جميع وحدات المقرر، مع التركيز على قدرته على ربط محاور النقاش بالقراءات المطلوبة، وجودة الطرح ودقة الاستنتاج، وتقبّله للرأي الآخر، وتوظيف مخزونه المعرفي وخبراته السابقة. وتُقاس المهارات القيادية نواتجَ للنقاش لا بعدد المشاركات.",
+    "en": "Assessed over 48 actual discussion hours across all the course units, with the focus on linking the discussion points to the set readings, the quality of your points and the accuracy of your conclusions, openness to other views, and drawing on your knowledge and past experience. Leadership skills are measured as outcomes of the discussion, not by the number of contributions."
+   },
+   "items": {
+    "ar": [
+     "المشاركة",
+     "الإضافات المعرفية والمراجع",
+     "التساؤلات",
+     "طريقة الطرح",
+     "فهم المحتوى",
+     "الانضباط",
+     "القدرة على التعبير",
+     "التعاون والعمل الجماعي",
+     "المبادرة",
+     "الحضور الذهني"
+    ],
+    "en": [
+     "Participation",
+     "Added knowledge and references",
+     "Questions asked",
+     "Delivery",
+     "Grasp of the content",
+     "Discipline",
+     "Expression",
+     "Teamwork",
+     "Initiative",
+     "Alertness"
+    ]
+   },
+   "itemsNote": {
+    "ar": "بنود نموذج التقييم (الملحق ٢)، ١٠ درجات لكل بند",
+    "en": "Assessment form items (Annex 2), 10 marks each"
+   }
+  }
+ ],
+ "methods": [
+  {
+   "ar": "المحاضرات",
+   "en": "Lectures",
+   "d": {
+    "ar": "٤٣ ساعة فعلية من ساعات المقرر المئة والخمس يلقيها المعلم الرئيسي، وساعات المقرر كلها تعادل ٧ ساعات أكاديمية في الفصل الثالث.",
+    "en": "43 of the course’s 105 actual hours, given by the main instructor. All the course hours together count as 7 academic hours in Semester 3."
+   }
+  },
+  {
+   "ar": "الضيوف المحاضرون",
+   "en": "Guest lecturers",
+   "d": {
+    "ar": "١٤ ساعة فعلية، ساعتان في كل وحدة من سبع وحدات: قوة الجو والفضاء، والقوة البرية المشتركة، والقوة البحرية المشتركة، والأنشطة الكهرومغناطيسية والسيبرانية المشتركة، والحرس الوطني، وحرس الحدود، والقوات الخاصة المشتركة.",
+    "en": "14 actual hours, two in each of seven units: air and space forces, joint land forces, joint naval forces, joint electromagnetic and cyber activities, the National Guard, the Border Guard and joint special forces."
+   }
+  },
+  {
+   "ar": "حلقات النقاش",
+   "en": "Discussion sessions",
+   "d": {
+    "ar": "٤٨ ساعة فعلية في الفرق الأكاديمية، منها ساعتان لورقة الموقف. قبل كل حلقة تطّلع على القراءات المطلوبة للدرس ومحاور النقاش، وتحضّر لتوظيفها في فريقك. كراسات الوحدات (MMS-MC-760) أحد المرتكزات الأساسية، والقراءات الإضافية أساس معرفي داعم للنقاش والتحليل.",
+    "en": "48 actual hours in the academic teams, 2 of them for the position paper. Before each session you read the set readings for the lesson and its discussion points, ready to use them in your team. The unit booklets (MMS-MC-760) are a core reading; the additional readings support the discussion and analysis."
+   }
+  },
+  {
+   "ar": "ورقة الموقف (حل المعاضل)",
+   "en": "Position paper (problem solving)",
+   "d": {
+    "ar": "ساعتان في الفرق الأكاديمية: يُقسَّم كل فريق إلى ثلاث مجموعات، تحلل كل منها الموقف المحدد بتوظيف مفاهيم المقرر ومعارفه، وتُعبَّأ الورقة وفق النموذج المعتمد بالتسلسل: الموقف ← تأثيراته ← الاستجابة الفورية ← الدروس المستفادة، في نقاط مختصرة.",
+    "en": "Two hours in the academic teams: each team splits into three groups, each analysing the assigned situation with the course concepts and knowledge, and the paper follows the approved template in order: the situation, its effects, the immediate response, then the lessons learned, in short points."
+   }
+  }
+ ],
+ "hourLabels": {
+  "ext": {
+   "ar": "ضيف محاضر",
+   "en": "Guest lecturer"
+  }
+ },
+ "unitsNote": {
+  "ar": "الساعات من الجدول رقم (١) في توجيهات المقرر، ومجموعها ١٠٥ ساعات فعلية: ٤٣ محاضرة للمعلم الرئيسي، و١٤ لضيوف محاضرين، و٤٨ نقاشاً منها ساعتان لورقة الموقف. والكراسات من جدول القراءات المطلوبة.",
+  "en": "Hours from Table 1 of the course guidelines; 105 actual hours in total: 43 lecture with the main instructor, 14 with guest lecturers and 48 discussion, 2 of them for the position paper. Booklets from the required readings table."
+ },
+ "units": [
+  {
+   "n": 1,
+   "ar": "القوة الجوية",
+   "en": "Air force",
+   "bk": "MMS-MC-760-2",
+   "h": {
+    "lec": 9,
+    "disc": 8
+   }
+  },
+  {
+   "n": 2,
+   "ar": "قوة الدفاع الجوي",
+   "en": "Air defence forces",
+   "bk": "MMS-MC-760-4",
+   "h": {
+    "lec": 6,
+    "disc": 8
+   }
+  },
+  {
+   "n": 3,
+   "ar": "قوة الجو والفضاء",
+   "en": "Air and space forces",
+   "bk": "MMS-MC-760-6",
+   "h": {
+    "lec": 6,
+    "ext": 2,
+    "disc": 7
+   }
+  },
+  {
+   "n": 4,
+   "ar": "القوة البرية المشتركة",
+   "en": "Joint land forces",
+   "bk": "MMS-MC-760-1",
+   "h": {
+    "lec": 5,
+    "ext": 2,
+    "disc": 8
+   }
+  },
+  {
+   "n": 5,
+   "ar": "القوة البحرية المشتركة",
+   "en": "Joint naval forces",
+   "bk": "MMS-MC-760-3",
+   "h": {
+    "lec": 6,
+    "ext": 2,
+    "disc": 9
+   }
+  },
+  {
+   "n": 6,
+   "ar": "قوة الصواريخ الإستراتيجية",
+   "en": "Strategic missile forces",
+   "bk": "MMS-MC-760-5",
+   "h": {
+    "lec": 1
+   }
+  },
+  {
+   "n": 7,
+   "ar": "الأنشطة الكهرومغناطيسية والسيبرانية المشتركة",
+   "en": "Joint electromagnetic and cyber activities",
+   "bk": "MMS-MC-760-8",
+   "h": {
+    "lec": 5,
+    "ext": 2,
+    "disc": 2
+   }
+  },
+  {
+   "n": 8,
+   "ar": "عمليات المعلومات المشتركة",
+   "en": "Joint information operations",
+   "bk": "MMS-MC-760-7",
+   "h": {
+    "lec": 3,
+    "disc": 4
+   }
+  },
+  {
+   "n": 9,
+   "ar": "الحرس الوطني",
+   "en": "National Guard",
+   "h": {
+    "ext": 2
+   }
+  },
+  {
+   "n": 10,
+   "ar": "حرس الحدود",
+   "en": "Border Guard",
+   "h": {
+    "ext": 2
+   }
+  },
+  {
+   "n": 11,
+   "ar": "القوات الخاصة المشتركة",
+   "en": "Joint special forces",
+   "h": {
+    "lec": 2,
+    "ext": 2
+   }
+  },
+  {
+   "n": "—",
+   "ar": "ورقة الموقف: التعليم المبني على حل المعاضل في الفرق الأكاديمية",
+   "en": "Position paper: problem-based learning in the academic teams",
+   "h": {
+    "disc": 2
+   }
+  }
+ ]
 }
