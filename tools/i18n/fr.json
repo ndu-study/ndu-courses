@@ -190,7 +190,7 @@
 "e.g. {0} (operational control)": "ex. {0} (contrôle opérationnel)",
 "Each chapter in brief": "Chaque chapitre en bref",
 "each chapter in brief": "chaque chapitre en bref",
-"Each day's classes on a timeline, one colour per course. It opens on today, and the red line shows where you are now. Swipe to move between days.": "Les cours de chaque jour sur une ligne du temps, une couleur par cours. La page s'ouvre sur aujourd'hui, et la ligne rouge indique le moment présent. Faites glisser pour changer de jour.",
+"Each day's classes on a timeline, one colour per course. It opens on today, and after {0} PM on the next day. The red line shows where you are now. Swipe to move between days.": "Les cours de chaque jour sur une ligne du temps, une couleur par cours. La page s'ouvre sur aujourd'hui, et après 14 h sur le jour suivant. La ligne rouge indique le moment présent. Faites glisser pour changer de jour.",
 "Each day's classes, what is on now and how long is left.": "Les cours de chaque jour, celui en cours et le temps restant.",
 "Each line is the range of marks a grade allows": "Chaque ligne est la plage de notes qu'une lettre autorise",
 "Each question comes back until you answer it right twice in a row": "Chaque question revient jusqu'à ce que vous y répondiez juste deux fois de suite",

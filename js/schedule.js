@@ -207,15 +207,27 @@
         setInterval(function () { var t = tickDay(); if (t) wclk.textContent = hms(t.s); }, 1000);
         return S;
       }
-      var pick = S.days.filter(function (D) { return D.i === T.d; })[0] || S.days.filter(function (D) { return D.i > T.d; })[0] || S.days[0];
-      var cur = S.days.indexOf(pick);
+      // the day the bar stands on (the author's rule, 2026-12-16): today, and from 2 PM the next day on the page.
+      // A class still to come or running after 2 PM keeps today until it ends.
+      // No later day on the page (Thursday, while next week is not yet published) keeps today; on a day off, the next day.
+      // The clock moves the bar by itself (a page left open past 2 PM) until the student picks a day.
+      function autoDay(t) {
+        var D = S.days.filter(function (x) { return x.i === t.d; })[0], nx = S.days.filter(function (x) { return x.i > t.d; })[0];
+        if (D) {
+          var end = 14 * 60;
+          D.items.forEach(function (it) { if (it.b > end) end = it.b; });
+          if (!nx || t.s / 60 < end) return S.days.indexOf(D);
+        }
+        return S.days.indexOf(nx || S.days[0]);
+      }
+      var cur = autoDay(T), mine = false;
       var tabs = el('div', { class: 'wtabs', role: 'tablist' });
       var panel = el('div', { class: 'wpanel', role: 'tabpanel' });
       var legend = el('ul', { class: 'wlegend' });
       var seen = {};
       S.days.forEach(function (D) { D.items.forEach(function (it) { if (!seen[it.c]) { seen[it.c] = 1; legend.appendChild(el('li', { style: '--cc:' + it.C.color, lang: LA, text: it.C.ar })); } }); });
       S.days.forEach(function (D, k) {
-        tabs.appendChild(el('button', { type: 'button', role: 'tab', class: 'wtab' + (D.i === T.d ? ' today' : ''), onclick: function () { show(k); } }, [
+        tabs.appendChild(el('button', { type: 'button', role: 'tab', class: 'wtab' + (D.i === T.d ? ' today' : ''), onclick: function () { mine = true; show(k); } }, [
           el('b', { text: DAY[wday(D.i)] }), el('span', { text: gdate(D.i, true).replace(/ [^ ]+$/, '') }), D.i === T.d ? el('i', { text: ar ? 'اليوم' : 'Today' }) : null
         ]));
       });
@@ -265,8 +277,20 @@
           if (on) nl.textContent = (ar ? 'الآن ' : 'Now ') + hm(Math.floor(m)) + (li.classList.contains('wit') ? (ar ? ' · بقي ' : ' · ') + clock((b - m) * 60) + (ar ? '' : ' left') : '');
         });
       }
-      show(cur);
-      setInterval(function () { var t = tickDay(); if (!t) return; wclk.textContent = hms(t.s); mark(); }, 1000);
+      // keep the chosen day's tab in sight: on phones the bar scrolls sideways and Thursday sits past its edge.
+      // scrollBy moves the bar only (scrollIntoView would scroll the page as well)
+      function reveal(k, smooth) {
+        var r = tabs.children[k].getBoundingClientRect(), R = tabs.getBoundingClientRect();
+        var dx = r.left < R.left ? r.left - R.left : r.right > R.right ? r.right - R.right : 0;
+        if (dx) tabs.scrollBy({ left: dx, behavior: smooth && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'auto' });
+      }
+      show(cur); reveal(cur);
+      setInterval(function () {
+        var t = tickDay(); if (!t) return;
+        wclk.textContent = hms(t.s);
+        var k = mine ? cur : autoDay(t);
+        if (k !== cur) { show(k); reveal(k, true); } else mark();
+      }, 1000);
       // phones: swipe between days (in Arabic the next day sits to the left)
       var x0 = null, y0 = null;
       panel.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
@@ -275,7 +299,7 @@
         var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
         if (Math.abs(dx) < 60 || Math.abs(dy) > Math.abs(dx)) return;
         var k = cur + ((dx > 0) === ar ? 1 : -1);
-        if (k >= 0 && k < S.days.length) { show(k); tabs.children[k].scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); }
+        if (k >= 0 && k < S.days.length) { mine = true; show(k); tabs.children[k].scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); }
       });
       return S;
     });
