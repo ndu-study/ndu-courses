@@ -11,5 +11,6 @@
   { "date": "2026-12-13", "course": "od", "type": "summary", "file": "files/od/comprehensive-review.pdf" },
   { "date": "2026-12-13", "type": "feature", "text": { "ar": "اختبار تحديد الدورة (٥٢) في ١٠٠ سؤال كالاختبار، ومراجعة شاملة للفصول الخمسة", "en": "Course 52 exam as one 100-question test, and a comprehensive review of the five chapters" }, "file": "course.html?c=od" },
   { "date": "2026-12-14", "type": "feature", "text": { "ar": "مراجعة أخطاء كل فصل على حدة", "en": "Mistakes review for each chapter on its own" }, "file": "course.html?c=od" },
-  { "date": "2026-12-15", "course": "mc", "type": "file", "file": "files/mc/discussion-requirements.pdf" }
+  { "date": "2026-12-15", "course": "mc", "type": "file", "file": "files/mc/discussion-requirements.pdf" },
+  { "date": "2026-12-16", "course": "mc", "type": "summary", "file": "files/mc/review-guide.pdf" }
 ]

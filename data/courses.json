@@ -807,6 +807,18 @@
    },
    "files": [
     {
+     "key": "guide",
+     "ar": "دليل المراجعة الشامل",
+     "en": "Full review guide",
+     "dar": "كراريس الوحدات الثلاث التي يشملها الاختبار التحريري فصلاً وفقرة: قوة الجو والفضاء (ثلاثة فصول)، والقوة البرية المشتركة (ثلاثة فصول)، والقوة البحرية المشتركة (خمسة فصول).",
+     "den": "The booklets of the three units the written exam covers, chapter by chapter and paragraph by paragraph: air and space forces (three chapters), joint land forces (three chapters) and joint naval forces (five chapters).",
+     "href": "files/mc/review-guide.pdf",
+     "thumb": "assets/img/mc-thumb-review-guide.webp",
+     "pages": 79,
+     "mb": 2.3,
+     "shape": "portrait"
+    },
+    {
      "key": "disc",
      "ar": "متطلبات حلقات النقاش",
      "en": "Discussion seminar requirements",
