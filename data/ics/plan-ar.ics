@@ -153,6 +153,27 @@ SUMMARY:تسليم الفصل الثالث من البحث
 DESCRIPTION:الأسبوع ٢٠ · ٢٧ / ٠٧ / ١٤٤٨هـ
 END:VEVENT
 BEGIN:VEVENT
+UID:mc-exam-20270105@ndu-courses
+DTSTAMP:20261208T000000Z
+DTSTART;VALUE=DATE:20270105
+DTEND;VALUE=DATE:20270106
+TRANSP:TRANSPARENT
+SUMMARY:اختبار مقرر القدرات العسكرية في العم
+ ليات المشتركة
+DESCRIPTION:الوقت والمكان يُعلنان لاحقاً.\nيشم
+ ل الوحدات ٣ و٤ و٥: قوة الجو والفضاء، والق
+ وة البرية المشتركة، والقوة البحرية المش
+ تركة.\nالمصدر: إشعار موعد اختبار المقرر.\n
+ من مكتبة المقررات، ماجستير العلوم العسك
+ رية، الدورة (٥٣).
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT3H
+DESCRIPTION:غداً اختبار مقرر القدرات العسكرية 
+ في العمليات المشتركة.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:plan-study-20270107-20@ndu-courses
 DTSTAMP:20261208T000000Z
 DTSTART;VALUE=DATE:20270107

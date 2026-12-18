@@ -6,10 +6,10 @@
 <meta name="theme-color" content="#0A4644">
 <title>صفحة المقرر — مكتبة المقررات</title>
 <link rel="icon" href="assets/img/crest-color.png">
-<link rel="stylesheet" href="css/site.css?v=20261216b">
+<link rel="stylesheet" href="css/site.css?v=20261218a">
 <script src="js/config.js"></script>
-<script src="js/app.js?v=20261216b"></script>
-<script src="js/plan.js?v=20261216b"></script>
+<script src="js/app.js?v=20261218a"></script>
+<script src="js/plan.js?v=20261218a"></script>
 </head>
 <body>
 <header id="top"></header>
@@ -316,19 +316,24 @@
   function examCard(X, M) {
     var Pl = window.NDUPlan, t = Pl.today(), i = Pl.idx(X.date), n = i - t;
     if (n < 0) return null;
-    var tm = function (h) { return ar ? fmt(h) : h; };
+    var tm = function (h) { return ar ? fmt(h) : h; }, L = function (o) { return ar ? o.ar : o.en; };
     var big = n === 0 ? (ar ? 'اليوم' : 'Today') : n === 1 ? (ar ? 'غداً' : 'Tomorrow') : fmt(n);
     var unit = n > 1 ? (ar ? (n <= 10 ? 'أيام' : 'يوماً') : 'days') : '';
     var row = function (ic, l, v) { return el('li', null, [el('span', { class: 'xi', html: ic }), el('span', { class: 'xl', text: l }), el('b', { text: v })]); };
+    // the date can be announced before the time and the place (a date notice first, the weekly programme later):
+    // until then the card says they are still to come, and the rows that depend on them stay out
+    var tba = ar ? 'يُعلن لاحقاً' : 'To be announced', some = X.from || X.place;
     return el('section', { class: 'card raised xcard' + (n <= 3 ? ' hot' : ''), 'aria-labelledby': 'h-exam' }, [
       el('div', { class: 'xcount' }, [el('b', { text: big }), unit ? el('span', { text: unit }) : null, n > 1 ? el('small', { text: ar ? 'على الاختبار' : 'to the exam' }) : null]),
       el('div', { class: 'xbody' }, [
         el('h2', { class: 'h-font', id: 'h-exam', text: ar ? 'موعد اختبار المقرر' : 'Course exam' }),
         el('ul', { class: 'xlist' }, [
-          row(N.ICON.cal, ar ? 'اليوم' : 'Date', Pl.fdate(i, 'long') + (ar ? '، ' : ' · ') + Pl.fhijri(X.dateH)),
-          row(N.ICON.clock, ar ? 'الوقت' : 'Time', ar ? 'من ' + tm(X.from) + ' إلى ' + tm(X.to) + ' صباحاً' : X.from + '–' + X.to + ' am'),
-          row(N.ICON.home, ar ? 'المكان' : 'Place', ar ? X.place.ar : X.place.en),
-          row(N.ICON.user, ar ? 'الدخول' : 'Entry', ar ? 'إلى القاعات قبل ' + tm(X.entry) : 'Be in the hall by ' + X.entry)
+          row(N.ICON.cal, ar ? 'اليوم' : 'Date', Pl.fdate(i, 'long') + (ar ? '، ' : ' · ') + Pl.fhijri(X.dateH) + (X.w ? (ar ? '، الأسبوع ' + fmt(X.w) : ' · Week ' + X.w) : '')),
+          some ? row(N.ICON.clock, ar ? 'الوقت' : 'Time', X.from ? (ar ? 'من ' + tm(X.from) + ' إلى ' + tm(X.to) + ' صباحاً' : X.from + '–' + X.to + ' am') : tba)
+            : row(N.ICON.clock, ar ? 'الوقت والمكان' : 'Time and place', ar ? 'يُعلنان لاحقاً' : 'To be announced'),
+          some ? row(N.ICON.home, ar ? 'المكان' : 'Place', X.place ? L(X.place) : tba) : null,
+          X.entry ? row(N.ICON.user, ar ? 'الدخول' : 'Entry', ar ? 'إلى القاعات قبل ' + tm(X.entry) : 'Be in the hall by ' + X.entry) : null,
+          X.scope ? row(N.ICON.book, ar ? 'يشمل' : 'Covers', L(X.scope)) : null // what the exam covers, as the course guidelines set it
         ]),
         calAdd(X, M),
         el('p', { class: 'xsrc muted', text: (ar ? 'المصدر: ' : 'Source: ') + (ar ? X.src.ar : X.src.en) })
@@ -340,16 +345,23 @@
      The files are built from the course info by tools/build-ics.py, with a reminder the evening before and one
      hour before entry. */
   function calAdd(X, M) {
-    var lang = ar ? 'ar' : 'en', name = ar ? M.ar : M.en;
+    var lang = ar ? 'ar' : 'en', name = ar ? M.ar : M.en, L = function (o) { return ar ? o.ar : o.en; };
     var title = ar ? 'اختبار مقرر ' + name : name + ' exam';
     var z = function (d, t) { var p = d.split('-'), h = t.split(':'); return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2], +h[0] - 3, +h[1])).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''); };
-    var details = ar ? 'الدخول إلى القاعات قبل ' + X.entry + '. ' + X.place.ar + '.' : 'Be in the hall by ' + X.entry + '. ' + X.place.en + '.';
-    var g = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(title) + '&dates=' + z(X.date, X.from) + '/' + z(X.date, X.to) +
-      '&details=' + encodeURIComponent(details) + '&location=' + encodeURIComponent(ar ? X.place.ar : X.place.en) + '&ctz=Asia/Riyadh';
+    // with no time yet the exam goes in as an all-day event (the calendar file then reminds the evening before only)
+    var day = function (d, k) { var p = d.split('-'); return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2] + k)).toISOString().slice(0, 10).replace(/-/g, ''); };
+    var later = !X.from && !X.place ? (ar ? 'الوقت والمكان يُعلنان لاحقاً.' : 'Time and place to be announced.')
+      : !X.from ? (ar ? 'الوقت يُعلن لاحقاً.' : 'Time to be announced.') : !X.place ? (ar ? 'المكان يُعلن لاحقاً.' : 'Place to be announced.') : null;
+    var details = [X.entry ? (ar ? 'الدخول إلى القاعات قبل ' + X.entry + '.' : 'Be in the hall by ' + X.entry + '.') : null, X.place ? L(X.place) + '.' : null, later]
+      .filter(function (s) { return s; }).join(' ');
+    var g = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(title) + '&dates=' + (X.from ? z(X.date, X.from) + '/' + z(X.date, X.to) : day(X.date, 0) + '/' + day(X.date, 1)) +
+      '&details=' + encodeURIComponent(details) + (X.place ? '&location=' + encodeURIComponent(L(X.place)) : '') + '&ctz=Asia/Riyadh';
     return el('details', { class: 'calx' }, [
       el('summary', { html: N.ICON.cal }, [ar ? 'أضف إلى تقويمي' : 'Add to my calendar', el('span', { html: N.ICON.caret })]),
       el('div', { class: 'calm' }, [
-        el('a', { href: 'data/ics/' + slug + '-exam-' + lang + '.ics' }, [ar ? 'تقويم الجوال' : 'Phone calendar', el('span', { text: ar ? 'لآيفون أو Outlook أو غيرهما، مع تنبيه مساء اليوم السابق وقبل الدخول بساعة' : 'iPhone, Outlook and others, with a reminder the evening before and an hour before entry' })]),
+        el('a', { href: 'data/ics/' + slug + '-exam-' + lang + '.ics' }, [ar ? 'تقويم الجوال' : 'Phone calendar', el('span', { text: X.from && X.entry
+          ? (ar ? 'لآيفون أو Outlook أو غيرهما، مع تنبيه مساء اليوم السابق وقبل الدخول بساعة' : 'iPhone, Outlook and others, with a reminder the evening before and an hour before entry')
+          : (ar ? 'لآيفون أو Outlook أو غيرهما، مع تنبيه مساء اليوم السابق' : 'iPhone, Outlook and others, with a reminder the evening before') })]),
         el('a', { href: g, target: '_blank', rel: 'noopener' }, [ar ? 'تقويم Google' : 'Google Calendar', el('span', { text: ar ? 'يفتح الموعد جاهزاً للحفظ' : 'Opens the event ready to save' })])
       ])
     ]);
@@ -434,8 +446,12 @@
 
   /* a course with no question bank (graduation research): deadlines, then about, then files */
   function noBank(main, info, plan) {
+    // the course exam card, as on the pages with a question bank, until exam day is over (there is no readiness card:
+    // nothing here to practise); it sits on the hero's edge like the deadlines card
+    var xc = info && info.exam ? examCard(info.exam, CUR) : null;
+    if (xc) main.appendChild(xc);
     if (info && info.deadlines) { main.appendChild(deadlines(info)); N.localNote(main); }
-    else { // no deadlines card to lift into the hero, and nothing here keeps progress: the page starts below a short hero
+    else if (!xc) { // no card to lift into the hero, and nothing here keeps progress: the page starts below a short hero
       main.classList.remove('lift');
       var hs = document.querySelector('section.hero'); if (hs) hs.classList.add('short');
     }

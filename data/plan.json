@@ -389,6 +389,18 @@
       "w": 20,
       "date": "2027-01-05",
       "dateH": "27/07/1448",
+      "type": "event",
+      "ar": "اختبار مقرر القدرات العسكرية في العمليات المشتركة",
+      "en": "Military Capabilities in Joint Operations exam",
+      "note": {
+        "ar": "الوقت والمكان يُعلنان لاحقاً",
+        "en": "Time and place to be announced"
+      }
+    },
+    {
+      "w": 20,
+      "date": "2027-01-05",
+      "dateH": "27/07/1448",
       "type": "due",
       "n": 4,
       "ar": "تسليم الفصل الثالث من البحث",

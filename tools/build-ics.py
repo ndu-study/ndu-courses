@@ -7,7 +7,9 @@ Run from the repository root after any change to an exam block in data/*-info.js
 
 It writes, in Arabic (-ar) and English (-en; the French site uses English):
   data/ics/<course>-exam-<lang>.ics  one event per course exam, with two reminders: the evening before at 21:00
-                                     and one hour before the latest entry time
+                                     and one hour before the latest entry time. An exam whose time is not known
+                                     yet (no "from") is an all-day event with the evening reminder only; rerun
+                                     this once the time is added.
   data/ics/plan-<lang>.ics           every key date of the academic plan, plus the course exams. A phone that
                                      subscribes to it (webcal://) picks up later changes by itself.
 
@@ -90,6 +92,20 @@ def exam_event(course, X, lang):
     t = (lambda s: s.translate(AR_DIGITS)) if ar else (lambda s: s)
     name = course['ar'] if ar else course['en']
     title = ('اختبار مقرر ' + name) if ar else (name + ' exam')
+    scope = X.get('scope', {}).get(lang)
+    if not X.get('from'):
+        # a date notice comes before the weekly programme: until the time and the place are known the exam is an
+        # all-day event, with one reminder at 21:00 the evening before (an all-day event starts at midnight)
+        if ar:
+            desc = ('الوقت والمكان يُعلنان لاحقاً.' + ('\nيشمل ' + scope + '.' if scope else '')
+                    + '\nالمصدر: ' + X['src']['ar'] + '.\nمن مكتبة المقررات، ماجستير العلوم العسكرية، الدورة (٥٣).')
+            alarms = [('-PT3H', 'غداً ' + title + '.')]
+        else:
+            desc = ('Time and place to be announced.' + ('\nCovers ' + scope + '.' if scope else '')
+                    + '\nSource: ' + X['src']['en'] + '.\nFrom the Course Library, Master of Military Sciences, Course 53.')
+            alarms = [('-PT3H', 'Tomorrow: ' + title + '.')]
+        return {'uid': '%s-exam-%s@ndu-courses' % (course['slug'], day(X['date'])), 'day': day(X['date']),
+                'dayEnd': day(X['date'], 1), 'title': title, 'desc': desc, 'alarms': alarms}
     place = X['place']['ar' if ar else 'en']
     start = minutes(X['from'])
     # the evening before at 21:00, and one hour before the latest entry time
@@ -97,12 +113,12 @@ def exam_event(course, X, lang):
     early = start - minutes(X['entry']) + 60
     if ar:
         desc = ('من ' + t(X['from']) + ' إلى ' + t(X['to']) + ' صباحاً في ' + place + '. الدخول إلى القاعات قبل ' + t(X['entry']) + '.'
-                + '\nالمصدر: ' + X['src']['ar'] + '.\nمن مكتبة المقررات، ماجستير العلوم العسكرية، الدورة (٥٣).')
+                + ('\nيشمل ' + scope + '.' if scope else '') + '\nالمصدر: ' + X['src']['ar'] + '.\nمن مكتبة المقررات، ماجستير العلوم العسكرية، الدورة (٥٣).')
         alarms = [('-PT%dH%02dM' % divmod(eve, 60), 'غداً ' + title + ' الساعة ' + t(X['from']) + ' صباحاً، والدخول قبل ' + t(X['entry']) + '.'),
                   ('-PT%dH%02dM' % divmod(early, 60), title + ': الدخول إلى القاعات قبل ' + t(X['entry']) + '.')]
     else:
         desc = (X['from'] + '–' + X['to'] + ' am, ' + place + '. Be in the hall by ' + X['entry'] + '.'
-                + '\nSource: ' + X['src']['en'] + '.\nFrom the Course Library, Master of Military Sciences, Course 53.')
+                + ('\nCovers ' + scope + '.' if scope else '') + '\nSource: ' + X['src']['en'] + '.\nFrom the Course Library, Master of Military Sciences, Course 53.')
         alarms = [('-PT%dH%02dM' % divmod(eve, 60), 'Tomorrow: ' + title + ' at ' + X['from'] + ' am; be in the hall by ' + X['entry'] + '.'),
                   ('-PT%dH%02dM' % divmod(early, 60), title + ': be in the hall by ' + X['entry'] + '.')]
     return {'uid': '%s-exam-%s@ndu-courses' % (course['slug'], day(X['date'])), 'start': utc(X['date'], X['from']),

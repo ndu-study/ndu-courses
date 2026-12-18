@@ -147,6 +147,23 @@ SUMMARY:Research chapter 3 due
 DESCRIPTION:Week 20 · 27/07/1448 AH
 END:VEVENT
 BEGIN:VEVENT
+UID:mc-exam-20270105@ndu-courses
+DTSTAMP:20261208T000000Z
+DTSTART;VALUE=DATE:20270105
+DTEND;VALUE=DATE:20270106
+TRANSP:TRANSPARENT
+SUMMARY:Military Capabilities in Joint Operations exam
+DESCRIPTION:Time and place to be announced.\nCovers Units 3\, 4 and 5: air 
+ and space forces\, joint land forces and joint naval forces.\nSource: The 
+ course exam date notice.\nFrom the Course Library\, Master of Military Sci
+ ences\, Course 53.
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT3H
+DESCRIPTION:Tomorrow: Military Capabilities in Joint Operations exam.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:plan-study-20270107-20@ndu-courses
 DTSTAMP:20261208T000000Z
 DTSTART;VALUE=DATE:20270107
