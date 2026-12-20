@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A4644">
+<title>جولة في الموقع — مكتبة المقررات</title>
+<meta name="description" content="فيديو قصير يشرح مميزات مكتبة المقررات: إنشاء الحساب، والبحث بكلمة في كل المقررات وملفاتها، وبنوك الأسئلة، وأدوات الدارس.">
+<link rel="icon" href="assets/img/crest-color.png">
+<link rel="stylesheet" href="css/site.css?v=20261220a">
+<script src="js/config.js"></script>
+<script src="js/app.js?v=20261220a"></script>
+<style>
+/* the site tour: the video (vertical, 9:16) and its parts; side by side on a wide screen */
+.tour{display:grid;gap:18px;align-items:start;margin-top:18px}
+@media (min-width:860px){.tour{grid-template-columns:minmax(0,380px) minmax(0,1fr)}}
+.tvid{margin:0;padding:8px;border-radius:18px;width:100%;max-width:420px;justify-self:center;scroll-margin-top:8px}
+.tvid video{display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:12px;background:#0A4644}
+.tvid .nov{margin:10px 6px 4px;font-size:14px;color:var(--mut)}
+.tch{padding:16px 18px 18px}
+.tch h2{margin:0 0 12px;font-size:22px}
+.chap{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.chap button{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;font-weight:700;font-size:15px;line-height:1.5;text-align:start;cursor:pointer}
+.chap button:hover{border-color:var(--teal)}
+.chap button[aria-current="true"]{border-color:var(--teal);background:var(--mint-soft)}
+.chap .tm{flex:none;min-width:54px;padding:2px 8px;border-radius:999px;background:var(--mint-soft);color:var(--teal-ink);font-size:13px;font-weight:800;text-align:center;direction:ltr;unicode-bidi:isolate}
+.chap button[aria-current="true"] .tm{background:var(--teal-fill);color:#fff}
+.tch .hint{margin:12px 0 0;font-size:13.5px;color:var(--mut)}
+</style>
+</head>
+<body>
+<header id="top"></header>
+<section class="hero short" aria-labelledby="p-h1">
+  <img class="deco" src="assets/img/building-line.webp" alt="" aria-hidden="true">
+  <div class="wrap" id="phero"></div>
+</section>
+<main class="page wrap" id="main"></main>
+<footer id="foot"></footer>
+<script>
+(function () {
+  var N = window.NDU, el = N.el, ar = N.LANG === 'ar', fmt = N.fmt;
+  N.header('tour');
+  var SRC = 'assets/video/site-tour.mp4', POSTER = 'assets/video/site-tour-poster.webp';
+  // where each part of the video starts, in seconds (the steps of site-tour.mp4, 2026-12-20)
+  var PARTS = [13.4, 30.2, 68.4, 108.9, 145.6];
+  var T = ar ? {
+    title: 'جولة في الموقع', pill: 'فيديو في أقل من ٣ دقائق',
+    lead: 'فيديو قصير يشرح مميزات الموقع من أوله إلى آخره: إنشاء الحساب، والبحث بكلمة في كل المقررات وملفاتها، والتدرّب على بنوك الأسئلة، وأدوات الدارس. والموقع مرجعك في الدراسة وبعد التخرج.',
+    video: 'مقطع جولة في الموقع', noVideo: 'متصفحك لا يعرض المقطع هنا.', open: 'افتح المقطع',
+    partsH: 'محتوى الجولة', hint: 'اضغط أي عنوان لتنتقل إليه في المقطع.',
+    parts: ['إنشاء الحساب والدخول', 'البحث بكلمة في كل المقررات وملفاتها', 'المقررات وبنوك الأسئلة وطرق المذاكرة', 'التقدّم والجدول والخطة والمعدل ودليل الدارس', 'اللغة والمظهر وإرسال الملاحظات']
+  } : {
+    title: 'Site tour', pill: 'Video, under 3 minutes',
+    lead: 'A short video that walks through the site\'s features from start to finish: creating an account, searching every course and its files for a word, practising with the question banks, and the student tools. The site is your reference while you study and after you graduate. The video is in Arabic.',
+    video: 'Site tour video', noVideo: 'Your browser cannot show this video here.', open: 'Open the video',
+    partsH: 'In the tour', hint: 'Tap a title to jump to that part of the video.',
+    parts: ['Creating an account and signing in', 'Searching every course and its files for a word', 'Courses, question banks and ways to study', 'Progress, schedule, plan, GPA and handbook', 'Language, appearance and sending a note']
+  };
+  document.title = T.title + (ar ? ' — مكتبة المقررات' : ' — Course Library');
+  var ph = document.getElementById('phero');
+  ph.appendChild(el('nav', { class: 'crumbs', 'aria-label': ar ? 'مسار التصفح' : 'Breadcrumb' }, [
+    el('a', { href: 'index.html', text: N.t('home') }), el('span', { 'aria-hidden': 'true', text: '›' }),
+    el('span', { 'aria-current': 'page', style: 'color:#fff', text: T.title })
+  ]));
+  ph.appendChild(el('div', { class: 'eyebrow' }, [el('span', { class: 'pill-mint', text: T.pill }), el('span', { class: 'code', text: N.t('program') })]));
+  ph.appendChild(el('h1', { class: 'h-font', id: 'p-h1', text: T.title }));
+  ph.appendChild(el('p', { class: 'lead', text: T.lead }));
+
+  // preload="metadata": the page fetches only the start of the file; the rest comes when the reader presses play
+  var source = el('source', { src: SRC, type: 'video/mp4' });
+  var video = el('video', { controls: true, playsinline: true, preload: 'metadata', poster: POSTER, width: '1080', height: '1920', 'aria-label': T.video }, [source]);
+  // a browser that cannot play the file says so here, with a link to the file itself
+  var nov = el('p', { class: 'nov', hidden: true }, [T.noVideo + ' ', el('a', { href: SRC, text: T.open })]);
+  source.addEventListener('error', function () { nov.hidden = false; });
+  var fig = el('figure', { class: 'card tvid' }, [video, nov]);
+  function mmss(s) { s = Math.floor(s); var m = Math.floor(s / 60), r = s % 60; return fmt(m) + ':' + fmt(r < 10 ? '0' + r : String(r)); }
+  // a part's title starts the video at that part (after the file's first bytes arrive, if it has not been played yet)
+  function go(t) {
+    function seek() { try { video.currentTime = t; } catch (e) {} }
+    if (video.readyState >= 1) seek(); else video.addEventListener('loadedmetadata', seek, { once: true });
+    var p = video.play(); if (p && p.catch) p.catch(function () {});
+    var b = fig.getBoundingClientRect();
+    if (b.top < 0 || b.bottom > window.innerHeight) fig.scrollIntoView({ block: 'start' });
+  }
+  var btns = PARTS.map(function (t, i) {
+    return el('button', { type: 'button', onclick: function () { go(t); } }, [el('span', { class: 'tm', text: mmss(t) }), el('span', { text: T.parts[i] })]);
+  });
+  // the part being played is marked
+  function mark() {
+    var cur = -1;
+    PARTS.forEach(function (t, i) { if (video.currentTime >= t - 0.25) cur = i; });
+    btns.forEach(function (b, i) { if (i === cur) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+  }
+  video.addEventListener('timeupdate', mark);
+  video.addEventListener('seeked', mark);
+
+  document.getElementById('main').appendChild(el('div', { class: 'tour' }, [
+    fig,
+    el('section', { class: 'card tch', 'aria-labelledby': 't-parts' }, [
+      el('h2', { class: 'h-font', id: 't-parts', text: T.partsH }),
+      el('ol', { class: 'chap' }, btns.map(function (b) { return el('li', null, [b]); })),
+      el('p', { class: 'hint', text: T.hint })
+    ])
+  ]));
+})();
+</script>
+</body>
+</html>

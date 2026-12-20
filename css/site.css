@@ -601,6 +601,14 @@ html[dir=ltr] .welcome p{font-size:15.5px;line-height:1.6}
 .wl-x{position:absolute;top:8px;inset-inline-end:8px;width:44px;height:44px;border:0;border-radius:10px;background:transparent;color:#DDEDEA;cursor:pointer;display:grid;place-items:center}
 .wl-x:hover{background:rgba(255,255,255,.1);color:#fff}
 .wl-x svg{width:18px;height:18px}
+/* the site tour link under the title (index.html → tour.html); its two parts share a line when they fit */
+.tourlink{display:inline-flex;align-items:center;gap:10px;max-width:100%;margin-top:14px;min-height:44px;padding-block:5px;padding-inline:5px 18px;border-radius:24px;background:rgba(255,255,255,.07);border:1px solid rgba(143,242,218,.42);color:#fff;text-decoration:none;line-height:1.35}
+.tourlink:hover{background:rgba(255,255,255,.14);border-color:var(--mint);color:#fff}
+.tourlink .pl{flex:none;width:32px;height:32px;border-radius:50%;background:var(--mint);color:var(--brand);display:grid;place-items:center}
+.tourlink .pl svg{width:14px;height:14px}
+.tourlink .tx{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:10px}
+.tourlink .t{font-weight:700;font-size:15px}
+.tourlink .d{color:#B9D9D3;font-weight:600;font-size:13px}
 body.home main.page{margin-top:-56px}
 .cont{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;padding:18px 20px;text-decoration:none;color:var(--ink);border-inline-start:5px solid var(--mint)}
 .cont:hover{color:var(--ink)}

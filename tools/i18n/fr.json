@@ -1272,5 +1272,19 @@
 "iPhone, Outlook and others, with a reminder the evening before": "iPhone, Outlook et autres, avec un rappel la veille au soir",
 "The course exam date notice": "L'avis de date de l'examen du cours",
 "Time and place to be announced": "Heure et lieu à annoncer",
-"Exam date": "Date de l'examen"
+"Exam date": "Date de l'examen",
+"Site tour": "Visite du site",
+"Watch a tour of the site": "Regarder la visite du site",
+"Video, under {0} minutes": "Vidéo de moins de {0} minutes",
+"A short video that walks through the site's features from start to finish: creating an account, searching every course and its files for a word, practising with the question banks, and the student tools. The site is your reference while you study and after you graduate. The video is in Arabic.": "Une courte vidéo qui présente les fonctions du site du début à la fin : créer un compte, chercher un mot dans tous les cours et leurs fichiers, s'entraîner avec les banques de questions, et les outils du stagiaire. Le site reste votre référence pendant vos études et après l'obtention de votre diplôme. La vidéo est en arabe.",
+"Site tour video": "Vidéo de la visite du site",
+"Your browser cannot show this video here.": "Votre navigateur ne peut pas afficher cette vidéo ici.",
+"Open the video": "Ouvrir la vidéo",
+"In the tour": "Au programme de la visite",
+"Tap a title to jump to that part of the video.": "Touchez un titre pour aller à ce passage de la vidéo.",
+"Creating an account and signing in": "Créer un compte et se connecter",
+"Searching every course and its files for a word": "Chercher un mot dans tous les cours et leurs fichiers",
+"Courses, question banks and ways to study": "Les cours, les banques de questions et les façons de réviser",
+"Progress, schedule, plan, GPA and handbook": "Progression, emploi du temps, plan, moyenne et guide du stagiaire",
+"Language, appearance and sending a note": "Langue, apparence et envoi d'une note"
 }

@@ -6,11 +6,11 @@
 <meta name="theme-color" content="#0A4644">
 <title>مكتبة المقررات — ماجستير العلوم العسكرية</title>
 <link rel="icon" href="assets/img/crest-color.png">
-<link rel="stylesheet" href="css/site.css?v=20261218a">
+<link rel="stylesheet" href="css/site.css?v=20261220a">
 <script src="js/config.js"></script>
-<script src="js/app.js?v=20261218a"></script>
-<script src="js/schedule.js?v=20261218a"></script>
-<script src="js/plan.js?v=20261218a"></script>
+<script src="js/app.js?v=20261220a"></script>
+<script src="js/schedule.js?v=20261220a"></script>
+<script src="js/plan.js?v=20261220a"></script>
 </head>
 <body class="home">
 <header id="top"></header>
@@ -39,7 +39,8 @@
     done: function (d, t) { return 'أنجزت ' + fmt(d) + ' من ' + fmt(t); }, none: 'لم تبدأ بعد',
     coursesH: 'المقررات', coursesSub: 'مرتبة بفصول الخطة الأكاديمية (النسخة ٥)',
     toolsH: 'أدوات', gpa: ['حاسبة المعدل', 'معدلك التقديري بأوزان الخطة الأكاديمية.'], plan: ['الخطة والتقويم', 'الفصول والمواعيد والعدّ التنازلي.'],
-    srch: ['البحث الشامل', 'كلمة واحدة في كل الأسئلة والملفات.'], wk: ['جدول الأسبوع', 'حصص كل يوم، والحصة الحالية والوقت المتبقي.'], hb: ['دليل الدارس', 'التقويم والسلوك والمواظبة والإجازات باختصار.'], prog: ['تقدّمي', 'ما أنجزته في كل مقرر وما بقي.'], fb: ['أرسل ملاحظة', 'اقتراح أو خطأ لاحظته، يصل إلى معدّ المحتوى وحده.']
+    srch: ['البحث الشامل', 'كلمة واحدة في كل الأسئلة والملفات.'], wk: ['جدول الأسبوع', 'حصص كل يوم، والحصة الحالية والوقت المتبقي.'], hb: ['دليل الدارس', 'التقويم والسلوك والمواظبة والإجازات باختصار.'], prog: ['تقدّمي', 'ما أنجزته في كل مقرر وما بقي.'], fb: ['أرسل ملاحظة', 'اقتراح أو خطأ لاحظته، يصل إلى معدّ المحتوى وحده.'],
+    tour: 'شاهد جولة في الموقع', tourD: 'فيديو في أقل من ٣ دقائق'
   } : {
     eyebrow: 'Master of Military Sciences · Course 53', h1: 'Course Library',
     lead: 'Every course in one place: summaries and guides to download, interactive question banks that save your progress, and search across every word.',
@@ -52,7 +53,8 @@
     done: function (d, t) { return d + ' of ' + t + ' done'; }, none: 'Not started',
     coursesH: 'Courses', coursesSub: 'Ordered by the semesters of the academic plan (version 5)',
     toolsH: 'Tools', gpa: ['GPA calculator', 'Estimate your GPA with the plan weights.'], plan: ['Plan and calendar', 'Semesters, dates and countdowns.'],
-    srch: ['Search everything', 'One word across every question and file.'], wk: ['This week\'s classes', 'Each day\'s classes, what is on now and how long is left.'], hb: ['Student handbook', 'Assessment, conduct, attendance and leave in brief.'], prog: ['My progress', 'What you have done in each course.'], fb: ['Send a note', 'A suggestion or a mistake you spotted, for the author only.']
+    srch: ['Search everything', 'One word across every question and file.'], wk: ['This week\'s classes', 'Each day\'s classes, what is on now and how long is left.'], hb: ['Student handbook', 'Assessment, conduct, attendance and leave in brief.'], prog: ['My progress', 'What you have done in each course.'], fb: ['Send a note', 'A suggestion or a mistake you spotted, for the author only.'],
+    tour: 'Watch a tour of the site', tourD: 'Video, under 3 minutes'
   };
 
   /* ── hero: title, search, live numbers ── */
@@ -61,6 +63,11 @@
   hh.appendChild(el('h1', { class: 'h-font', id: 'hh-h1', text: T.h1 }));
   var lead = el('p', { class: 'lead', text: T.lead });
   hh.appendChild(welcome() || lead);
+  // the site tour (tour.html): a short video of the site's features, for a first visit and for guests
+  hh.appendChild(el('a', { class: 'tourlink', href: 'tour.html' }, [
+    el('span', { class: 'pl', html: '<svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.6v12.8a1 1 0 0 0 1.53.85l10.1-6.4a1 1 0 0 0 0-1.7L9.53 4.75A1 1 0 0 0 8 5.6z"/></svg>' }),
+    el('span', { class: 'tx' }, [el('span', { class: 't', text: T.tour }), el('span', { class: 'd', text: T.tourD })])
+  ]));
   var qIn = el('input', { type: 'search', name: 'q', class: 'sq', dir: 'auto', autocomplete: 'off', enterkeyhint: 'search', placeholder: T.ph, 'aria-label': N.t('search') });
   hh.appendChild(el('form', { class: 'sform big', role: 'search', action: 'search.html', method: 'get' }, [
     el('span', { class: 'sbox' }, [el('span', { class: 'sic', html: N.ICON.search }), qIn]),

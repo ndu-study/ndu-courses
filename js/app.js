@@ -250,7 +250,8 @@
     globe: '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>',
     search: '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>',
     flag: '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h12.5l-2.5 4.5 2.5 4.5H5"/></svg>',
-    report: '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.2v.1"/></svg>'
+    report: '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.2v.1"/></svg>',
+    play: '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8.6v6.8l5.4-3.4z"/></svg>'
   };
   // In RTL the forward arrow points left; the .flip class mirrors these LTR-drawn chevrons.
 
@@ -569,7 +570,8 @@
           link('gpa.html', ICON.gpa, A ? 'حاسبة المعدل' : 'GPA calculator', active === 'gpa'),
           link('handbook.html', ICON.book, A ? 'دليل الدارس' : 'Student handbook', active === 'handbook'),
           link('progress.html', ICON.user, t('progress'), active === 'progress'),
-          link('feedback.html', ICON.note, A ? 'أرسل ملاحظة' : 'Send a note', active === 'feedback')
+          link('feedback.html', ICON.note, A ? 'أرسل ملاحظة' : 'Send a note', active === 'feedback'),
+          link('tour.html', ICON.play, A ? 'جولة في الموقع' : 'Site tour', active === 'tour')
         ]), true)
       ]),
       el('div', { class: 'mfoot' }, [
