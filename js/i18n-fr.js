@@ -1291,6 +1291,7 @@ window.NDU_FR = {
   "· now on the site, with the current class and time left": "· désormais sur le site, avec le cours en cours et le temps restant",
   "· Salle Diriyah": "· Salle Diriyah",
   "· today": "· aujourd'hui",
+  "· Updated version of the Military Capabilities full review guide": "· Version mise à jour du guide de révision complet des Capacités militaires",
   "· {0} times": "· {0} fois",
   "— Mark —": "— Note —",
   "✓ Done": "✓ Terminé"
