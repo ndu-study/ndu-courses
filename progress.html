@@ -6,9 +6,9 @@
 <meta name="theme-color" content="#0A4644">
 <title>تقدّمي — مكتبة المقررات</title>
 <link rel="icon" href="assets/img/crest-color.png">
-<link rel="stylesheet" href="css/site.css?v=20261221a">
+<link rel="stylesheet" href="css/site.css?v=20261221b">
 <script src="js/config.js"></script>
-<script src="js/app.js?v=20261221a"></script>
+<script src="js/app.js?v=20261221b"></script>
 </head>
 <body>
 <header id="top"></header>
@@ -98,7 +98,8 @@
       var c = st.byCh[k];
       var right = c.done ? [(ar ? fmt(c.done) + ' من ' + fmt(c.total) + ' · ' : c.done + ' of ' + c.total + ' · '), el('b', { style: 'color:var(--ink)', text: (ar ? 'دقة ' : '') + pct(c.right / c.done * 100) + (ar ? '' : ' accuracy') })]
         : [(ar ? '٠ من ' + fmt(c.total) + ' · لم تبدأ بعد' : '0 of ' + c.total + ' · not started')];
-      ul.appendChild(el('li', null, [
+      var bk = M.chColor && M.chColor[k]; // the chapter's booklet colour, as on the course page
+      ul.appendChild(el('li', bk ? { class: 'bk', style: '--bk:' + bk } : null, [
         el('div', { class: 'chrow' }, [el('span', { class: 'n', text: chName(k) }), el('span', { class: 'muted', style: 'font-size:14px' }, right)]),
         el('div', { class: 'bar mid', 'aria-hidden': 'true' }, [el('i', { style: 'width:' + (c.done / c.total * 100) + '%' })])
       ]));

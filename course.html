@@ -6,10 +6,10 @@
 <meta name="theme-color" content="#0A4644">
 <title>صفحة المقرر — مكتبة المقررات</title>
 <link rel="icon" href="assets/img/crest-color.png">
-<link rel="stylesheet" href="css/site.css?v=20261221a">
+<link rel="stylesheet" href="css/site.css?v=20261221b">
 <script src="js/config.js"></script>
-<script src="js/app.js?v=20261221a"></script>
-<script src="js/plan.js?v=20261221a"></script>
+<script src="js/app.js?v=20261221b"></script>
+<script src="js/plan.js?v=20261221b"></script>
 </head>
 <body>
 <header id="top"></header>
@@ -201,7 +201,9 @@
         if (ko) topics.appendChild(el('li', null, [el('a', { class: 'rvch', href: 'quiz.html?c=' + slug + '&mode=mistakes&ch=' + k }, [
           el('span', { text: ar ? 'راجع أخطاء هذا الفصل' : 'Review this chapter\'s mistakes' }), el('span', { class: 'tc', text: ar ? N.countAr(ko, 'q') : ko + (ko === 1 ? ' question' : ' questions') })
         ])]));
-        chl.appendChild(el('li', null, [el('details', null, [
+        // a chapter in the colour its booklet has in the course's review guide (courses.json chColor), so the booklets stand apart
+        var bk = M.chColor && M.chColor[k];
+        chl.appendChild(el('li', bk ? { class: 'bk', style: '--bk:' + bk } : null, [el('details', null, [
           el('summary', null, [
             el('div', { class: 'chrow' }, [el('span', { class: 'n', text: chName(k) }), el('span', { class: 'st ' + state, text: stText })]),
             el('div', { class: 'chmeta', html: N.ICON.caret }, [ar ? N.countAr(c.topics, 'topic') + ' · ' + fmt(c.done) + ' من ' + fmt(c.total) + ' ' + qNoun(c.total) : c.topics + ' topics · ' + c.done + ' of ' + c.total + ' questions']),

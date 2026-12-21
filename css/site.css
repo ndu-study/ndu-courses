@@ -155,6 +155,12 @@ html[lang=en] .bank-h h3{font-size:22px}
 .chrow .n{font-weight:700}
 .chrow .st{font-size:13px;font-weight:700;color:var(--mut)}
 .st.done{color:var(--green)}.st.prog{color:var(--gold-ink)}
+/* A course whose chapters come from several booklets (mc) gives each chapter the colour its booklet has in the
+   course's review guide (courses.json chColor, set on the row as --bk): a band on the starting side and the chapter's
+   name in that colour, on the course page and the progress page. On the white card each name keeps over 5:1. */
+.chlist>li.bk,.plist>li.bk{position:relative;padding-inline-start:14px}
+.chlist>li.bk::before,.plist>li.bk::before{content:"";position:absolute;inset-inline-start:0;top:12px;bottom:12px;width:4px;border-radius:4px;background:var(--bk)}
+li.bk .chrow .n{color:var(--bk)}
 .chmeta{font-size:13px;color:var(--mut);display:flex;align-items:center;gap:6px}
 .chmeta .caret{width:14px;height:14px;transition:transform .2s}
 details[open] .chmeta .caret{transform:rotate(180deg)}
@@ -1283,6 +1289,8 @@ html[data-theme=dark]{
 :where(html[data-theme=dark]) .nit,:where(html[data-theme=dark]) .wcd{border-inline-start-color:color-mix(in srgb,var(--cc) 70%,#fff)}
 :where(html[data-theme=dark]) .wit::before{border-color:color-mix(in srgb,var(--cc) 70%,#fff)}
 :where(html[data-theme=dark]) .wlegend li::before{background:color-mix(in srgb,var(--cc) 70%,#fff)}
+:where(html[data-theme=dark]) li.bk .chrow .n{color:color-mix(in srgb,var(--bk) 50%,#fff)}
+:where(html[data-theme=dark]) .chlist>li.bk::before,:where(html[data-theme=dark]) .plist>li.bk::before{background:color-mix(in srgb,var(--bk) 70%,#fff)}
 @supports ((-webkit-backdrop-filter:blur(4px)) or (backdrop-filter:blur(4px))){:where(html[data-theme=dark]) .qacts.stick{background:rgba(17,36,38,.86)}}
 }
 /* night:end */
