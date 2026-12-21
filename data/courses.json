@@ -800,10 +800,45 @@
    "s": 3,
    "slug": "mc",
    "code": "MMS-MC-760",
+   "bookWord": {
+    "ar": "الكراسات",
+    "en": "booklets"
+   },
+   "bank": "data/mc-bank.json",
    "info": "data/mc-info.json",
    "searchEx": {
     "ar": "مثل: السيطرة الجوية",
     "en": "e.g. السيطرة الجوية (control of the air)"
+   },
+   "bankNote": {
+    "ar": "الأسئلة من كراسات الوحدات الثالثة والرابعة والخامسة فقط، لأنها نطاق الاختبار التحريري، والفصول مرتبة عليها: قوة الجو والفضاء، ثم القوة البرية المشتركة، ثم القوة البحرية المشتركة.",
+    "en": "The questions cover the booklets of Units 3, 4 and 5 only, because they are the scope of the written exam, and the chapters follow them in order: air and space forces, then joint land forces, then joint naval forces."
+   },
+   "chaptersEn": {
+    "1": "General concepts of air and space forces",
+    "2": "Organisation of air and space forces",
+    "3": "Air and space power in joint operations",
+    "4": "General concepts of land forces",
+    "5": "The joint force land component command (JFLCC)",
+    "6": "Joint land operations",
+    "7": "Introduction to joint naval operations",
+    "8": "The maritime domain",
+    "9": "Organising joint naval operations",
+    "10": "Command and control in joint naval operations",
+    "11": "Planning joint naval operations"
+   },
+   "chLabelEn": {
+    "1": "Air and Space Forces, Ch. 1",
+    "2": "Air and Space Forces, Ch. 2",
+    "3": "Air and Space Forces, Ch. 3",
+    "4": "Joint Land Forces, Ch. 1",
+    "5": "Joint Land Forces, Ch. 2",
+    "6": "Joint Land Forces, Ch. 3",
+    "7": "Joint Naval Forces, Ch. 1",
+    "8": "Joint Naval Forces, Ch. 2",
+    "9": "Joint Naval Forces, Ch. 3",
+    "10": "Joint Naval Forces, Ch. 4",
+    "11": "Joint Naval Forces, Ch. 5"
    },
    "files": [
     {

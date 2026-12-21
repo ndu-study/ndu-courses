@@ -14,5 +14,6 @@
   { "date": "2026-12-15", "course": "mc", "type": "file", "file": "files/mc/discussion-requirements.pdf" },
   { "date": "2026-12-16", "course": "mc", "type": "summary", "file": "files/mc/review-guide.pdf" },
   { "date": "2026-12-18", "course": "mc", "type": "exam", "file": "course.html?c=mc" },
-  { "date": "2026-12-20", "course": "mc", "type": "summary", "text": { "ar": "نسخة محدّثة من دليل المراجعة الشامل لمقرر القدرات العسكرية", "en": "Updated version of the Military Capabilities full review guide" }, "file": "files/mc/review-guide.pdf" }
+  { "date": "2026-12-20", "course": "mc", "type": "summary", "text": { "ar": "نسخة محدّثة من دليل المراجعة الشامل لمقرر القدرات العسكرية", "en": "Updated version of the Military Capabilities full review guide" }, "file": "files/mc/review-guide.pdf" },
+  { "date": "2026-12-21", "course": "mc", "type": "bank", "file": "course.html?c=mc" }
 ]

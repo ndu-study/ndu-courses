@@ -111,12 +111,14 @@
   // a bank section's title in the reader's language
   function secT(s) { return s ? tx(s, 'title') : ''; }
   // a bank reference written in Arabic (pages ١-١ إلى ١-٣, paragraphs ٣/أ و ب) for an English or French page
-  var ALET = { 'أ': 'a', 'ب': 'b', 'ج': 'c', 'د': 'd', 'ه': 'e', 'هـ': 'e', 'و': 'f', 'ز': 'g', 'ح': 'h', 'ط': 'i', 'ي': 'j', 'ك': 'k', 'ل': 'l', 'م': 'm' };
+  // paragraph letters in abjad order (أ ب ج د هـ و ز ح ط ي ك ل م ن س ع ف ص ق ر ش ت ث خ ذ ض) as a, b, c…
+  var ALET = { 'أ': 'a', 'ب': 'b', 'ج': 'c', 'د': 'd', 'ه': 'e', 'هـ': 'e', 'و': 'f', 'ز': 'g', 'ح': 'h', 'ط': 'i', 'ي': 'j', 'ك': 'k', 'ل': 'l', 'م': 'm',
+    'ن': 'n', 'س': 'o', 'ع': 'p', 'ف': 'q', 'ص': 'r', 'ق': 's', 'ر': 't', 'ش': 'u', 'ت': 'v', 'ث': 'w', 'خ': 'x', 'ذ': 'y', 'ض': 'z' };
   function refLat(v) {
     if (LANG === 'ar' || v == null) return v;
     return String(v).replace(/[٠-٩]/g, function (d) { return AR.indexOf(d); })
       .replace(/\s+إلى\s+/g, ' to ').replace(/\s+و\s+/g, ' and ')
-      .replace(/(^|[\/–\s])(هـ|[أبجدهوزحطيكلم])(?=$|[\/–\s])/g, function (m, a, l) { return a + ALET[l]; });
+      .replace(/(^|[\/–\s])(هـ|[أبجدهوزحطيكلمنسعفصقرشتثخذض])(?=$|[\/–\s])/g, function (m, a, l) { return a + ALET[l]; });
   }
   // the language switcher: a button that opens a short list of the three languages
   function langPick(cls) {

@@ -128,6 +128,71 @@ gs	S17	Dealing with the media	Les relations avec les médias
 gs	S18	Personal qualities of the spokesperson	Les qualités personnelles du porte-parole
 gs	S19	Skills of the spokesperson	Les compétences du porte-parole
 gs	S20	The media narrative	Le récit médiatique
+mc	A1	Introduction, the definition of air and space forces, and their mission	Introduction, la définition des forces aériennes et spatiales, et leur mission
+mc	A2	The air and space forces' perspective	La perspective des forces aériennes et spatiales
+mc	A3	The air and space forces' air operations centre	Le centre d'opérations aériennes des forces aériennes et spatiales
+mc	A4	Foundations of air and space power	Les fondements de la puissance aérienne et spatiale
+mc	A5	Tenets of air and space power	Les principes de la puissance aérienne et spatiale
+mc	A6	Roles of air and space forces, and the roles and capabilities of air and space power in counter-air defence	Les rôles des forces aériennes et spatiales, et les rôles et capacités de la puissance aérienne et spatiale dans la défense contre-aérienne
+mc	B1	Introduction, and the organisation of air and space forces	Introduction, et l'organisation des forces aériennes et spatiales
+mc	B2	Tasks of air and space forces: command and control, air superiority, and counter-air and missile defence	Les missions des forces aériennes et spatiales : commandement et contrôle, supériorité aérienne, et défense contre-aérienne et antimissile
+mc	B3	Tasks of air and space forces: space operations, and cyberspace defence operations	Les missions des forces aériennes et spatiales : opérations spatiales, et opérations de défense dans le cyberespace
+mc	B4	Tasks of air and space forces: from integrating intelligence, surveillance and reconnaissance operations to building partnerships	Les missions des forces aériennes et spatiales : de l'intégration des opérations de renseignement, de surveillance et de reconnaissance à la construction de partenariats
+mc	B5	Fundamentals of air and space power, and further considerations in employing it	Les fondamentaux de la puissance aérienne et spatiale, et les considérations supplémentaires sur son emploi
+mc	C1	An introduction to the range of military operations	Introduction à l'éventail des opérations militaires
+mc	C2	Command and control in joint air operations	Commandement et contrôle dans les opérations aériennes interarmées
+mc	C3	Joint air operations	Les opérations aériennes interarmées
+mc	C4	Control of the air in joint operations: airspace control in the operational environment, the airspace, and basic airspace control considerations	La maîtrise de l'air dans les opérations interarmées : le contrôle de l'espace aérien dans l'environnement opérationnel, l'espace aérien, et les considérations de base du contrôle de l'espace aérien
+mc	C5	Responsibilities of the airspace control authority, and integrating airspace control and joint fires	Les responsabilités de l'autorité de contrôle de l'espace aérien, et l'intégration du contrôle de l'espace aérien et des feux interarmées
+mc	C6	Space power and the joint force	La puissance spatiale et la force interarmées
+mc	D1	Introduction, the organisation of the land forces, and their mission	Introduction, l'organisation des forces terrestres, et leur mission
+mc	D2	Tasks of the land forces, and organising for combat	Les missions des forces terrestres, et l'organisation pour le combat
+mc	D3	The combined arms concept	Le concept interarmes
+mc	D4	The land forces' field of action	Le champ d'action des forces terrestres
+mc	E1	Introduction, building the land component command, its mission and reporting line, and its area of responsibility	Introduction, la constitution du commandement de la composante terrestre, sa mission et son rattachement, et sa zone de responsabilité
+mc	E2	Responsibilities of the land component command in employing forces, and the land component's specified roles and functions	Les responsabilités du commandement de la composante terrestre dans l'emploi des forces, et les rôles et fonctions définis de la composante terrestre
+mc	E3	The land component's relationship with the land forces command, and its relationships with the naval and the air and space component commands	La relation de la composante terrestre avec le commandement des forces terrestres, et ses relations avec les commandements des composantes navale et aérienne et spatiale
+mc	E4	Organisation of the land component command: from its headquarters to the director of the commander's office	L'organisation du commandement de la composante terrestre : de son quartier général au directeur du cabinet du commandant
+mc	E5	Organisation of the land component command: from the coordinating directors to the religious affairs officer	L'organisation du commandement de la composante terrestre : des directeurs de coordination à l'officier des affaires religieuses
+mc	E6	The operations centre, and command and control of allocated forces	Le centre des opérations, et le commandement et contrôle des forces allouées
+mc	E7	Roles of the land forces supporting allocated forces, and roles of the land component in the joint force	Les rôles des forces terrestres en appui des forces allouées, et les rôles de la composante terrestre dans la force interarmées
+mc	E8	Authorities and command relationships	Les attributions et les relations de commandement
+mc	F1	Introduction, and the land forces' joint operational environment	Introduction, et l'environnement opérationnel interarmées des forces terrestres
+mc	F2	Physical areas and factors in the operational environment	Les zones et facteurs physiques de l'environnement opérationnel
+mc	F3	Strategic roles of the land forces, and the land domain	Les rôles stratégiques des forces terrestres, et le domaine terrestre
+mc	F4	The range of military operations, and the joint task force	L'éventail des opérations militaires, et la force opérationnelle interarmées
+mc	F5	Organisation of the joint land forces	L'organisation des forces terrestres interarmées
+mc	F6	Joint security area responsibilities	Les responsabilités de la zone de sécurité interarmées
+mc	F7	Joint land operations	Les opérations terrestres interarmées
+mc	F8	Strategic planning considerations	Les considérations de planification stratégique
+mc	F9	Levels of operations and assessment considerations	Les niveaux des opérations et les considérations d'évaluation
+mc	F10	Combat power	La puissance de combat
+mc	F11	Core competencies	Les compétences fondamentales
+mc	F12	Considerations for sustaining the land force in joint operations	Les considérations relatives au soutien de la force terrestre dans les opérations interarmées
+mc	G1	Introduction, and the definition of naval forces	Introduction, et la définition des forces navales
+mc	G2	The concept of sea power	Le concept de puissance maritime
+mc	G3	Strategic objectives of the joint naval forces	Les objectifs stratégiques des forces navales interarmées
+mc	G4	The nature of maritime threats	La nature des menaces maritimes
+mc	G5	Guiding principles of joint naval operations	Les principes directeurs des opérations navales interarmées
+mc	G6	Naval warfare at the operational level of war	La guerre navale au niveau opératif de la guerre
+mc	G7	Key characteristics of the joint naval forces	Les caractéristiques principales des forces navales interarmées
+mc	G8	Joint naval operations	Les opérations navales interarmées
+mc	G9	Joint naval capabilities	Les capacités navales interarmées
+mc	H1	Introduction, and the international law of the sea: internal waters, the territorial sea, the twelve-mile rule and international straits	Introduction, et le droit international de la mer : les eaux intérieures, la mer territoriale, la règle des douze milles et les détroits internationaux
+mc	H2	The international law of the sea: the contiguous zone, the exclusive economic zone, the continental shelf, the high seas and archipelagos	Le droit international de la mer : la zone contiguë, la zone économique exclusive, le plateau continental, la haute mer et les archipels
+mc	H3	The maritime operational environment, and defining its physical areas and factors	L'environnement opérationnel maritime, et la définition de ses zones et facteurs physiques
+mc	I1	Introduction, and the organisation and make-up of the naval forces	Introduction, et l'organisation et la composition des forces navales
+mc	I2	Preparing the maritime area of operations, and the general responsibilities of the joint force maritime component commander	La préparation de la zone d'opérations maritime, et les responsabilités générales du commandant de la composante maritime de la force interarmées
+mc	I3	Apportionment, allocation, assignment and tasking of forces	La répartition, l'allocation, l'affectation et l'attribution des tâches des forces
+mc	J1	Introduction, and command and control	Introduction, et le commandement et contrôle
+mc	J2	Operating procedures of the maritime operations centre, its command and control procedures, and command relationships in the maritime Border Guard	Les procédures opérationnelles du centre des opérations maritimes, ses procédures de commandement et contrôle, et les relations de commandement des garde-frontières maritimes
+mc	K1	Introduction, and general naval planning considerations: maritime domain awareness	Introduction, et les considérations générales de planification navale : la connaissance du domaine maritime
+mc	K2	General naval planning considerations: sustainment, logistics and supply, protecting the naval forces, and environmental considerations for the naval forces	Les considérations générales de planification navale : le soutien, la logistique et le ravitaillement, la protection des forces navales, et les considérations environnementales des forces navales
+mc	K3	Naval operations: maritime security operations, sea control operations and maritime interdiction operations	Les opérations navales : opérations de sûreté maritime, opérations de maîtrise de la mer et opérations d'interdiction maritime
+mc	K4	Naval operations: counter-piracy operations, naval mine warfare operations and amphibious operations	Les opérations navales : lutte contre la piraterie, guerre des mines navales et opérations amphibies
+mc	K5	Core areas of naval warfare: from anti-surface warfare to amphibious warfare	Les domaines fondamentaux de la guerre navale : de la lutte antisurface à la guerre amphibie
+mc	K6	Core areas of naval warfare: naval blockade	Les domaines fondamentaux de la guerre navale : le blocus naval
+mc	K7	The laws and regulations that govern naval operations	Les lois et règlements qui régissent les opérations navales
 ml	S1	Communication and its elements; listening, speaking and dialogue	La communication et ses éléments ; écoute, prise de parole et dialogue
 ml	S2	Types of briefing, ways of delivering them, and effective presentation	Les types de briefing, leurs modes de présentation et la présentation efficace
 ml	S3	Military writing: its features and steps	La rédaction militaire : caractéristiques et étapes
