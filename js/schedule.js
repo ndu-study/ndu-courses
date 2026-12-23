@@ -1,5 +1,6 @@
 /* Weekly class schedule: the "now" card on the home page and the week page (schedule.html).
-   Data: data/schedule.json, one file per study week, replaced each week from the official programme.
+   Data: data/schedule.json, from the official weekly programme: this study week and, as soon as its programme arrives,
+   the next one too (each day carries its "week"). The week page moves from one to the other by itself (see thisWeek).
    Times are Riyadh time whatever the device's zone. ?now=2026-12-15T08:40 shows any moment. */
 (function () {
   var N = window.NDU, el = N.el, ar = N.LANG === 'ar', fmt = N.fmt, LA = ar ? 'ar' : null;
@@ -54,13 +55,16 @@
       Object.keys(S.courses).forEach(function (k) { var c = S.courses[k]; c.ar = N.tx(c); });
       S.source = tr(S.source);
       S.days.forEach(function (D) {
-        if (D.allDay) D.allDay.t = tr(D.allDay.t);
+        if (D.allDay) { D.allDay.t = tr(D.allDay.t); D.allDay.note = tr(D.allDay.note); }
         D.items.forEach(function (it) { ['t', 'by', 'note', 'hall'].forEach(function (k) { if (it[k]) it[k] = tr(it[k]); }); });
       });
       S.local = true;
     }
+    // a day with no classes is kept for what fills it (allDay with no times, such as the researcher day)
+    S.days = S.days.filter(function (D) { return D.items.length || D.allDay; });
     S.days.forEach(function (D) {
       D.i = idx(D.date);
+      if (D.allDay) D.allDay.C = S.courses[D.allDay.c] || { ar: '', color: '#4A545C' };
       D.items.forEach(function (it) {
         it.a = mins(it.from || P[it.p[0]].from); it.b = mins(it.to || P[it.p[it.p.length - 1]].to);
         it.C = S.courses[it.c] || { ar: it.c, color: '#4A545C' };
@@ -71,22 +75,26 @@
     return S;
   }
   // one study week on the page (the author's rule, 2026-12-10): a week's days (Sunday to Saturday) all stay, past ones too,
-  // while one of them is today or later. Once its last day is over (Thursday, as a rule) the whole week drops off by itself,
-  // and so does a day left over from an earlier week once it is over.
+  // while one of them is today or later. Once its last day is over (Thursday, as a rule) the whole week drops off by itself
+  // and the next one, if it is already in the file, takes its place; until then the next one does not show.
   function thisWeek(S, d) {
-    var keep = {};
     function wk(i) { return i - wday(i); }
-    S.days.forEach(function (D) { if (D.i >= d) keep[wk(D.i)] = 1; });
-    S.days = S.days.filter(function (D) { return keep[wk(D.i)]; });
+    var on = S.days.filter(function (D) { return D.i >= d; })[0]; // the days are in date order
+    S.days = S.days.filter(function (D) { return on && wk(D.i) === wk(on.i); });
     return S;
   }
   function pnames(it) {
     var w = ar ? ['', 'الأولى', 'الثانية', 'الثالثة', 'الرابعة', 'الخامسة', 'السادسة'] : null;
+    if (it.p.length > 2) return ar ? 'الفترات من ' + w[it.p[0]] + ' إلى ' + w[it.p[it.p.length - 1]] : 'Periods ' + it.p[0] + '–' + it.p[it.p.length - 1];
     if (ar) return it.p.length > 1 ? 'الفترتان ' + w[it.p[0]] + ' و' + w[it.p[it.p.length - 1]] : 'الفترة ' + w[it.p[0]];
     return (it.p.length > 1 ? 'Periods ' : 'Period ') + it.p.join(' & ');
   }
+  // what runs all day beside the classes, with its hours if the programme gives them
+  function allDay(A) {
+    return el('p', { class: 'nall', lang: LA }, [el('b', { text: ar ? 'طوال اليوم: ' : 'All day: ' }), A.t + (A.from ? ' (' + span2(mins(A.from), mins(A.to)) + ')' : '')]);
+  }
 
-  // where we are now: before / now / break / done / off / stale
+  // where we are now: before / now / break / done / free (a day with no classes) / off / stale
   function state(S, T) {
     var m = T.s / 60, D = S.days.filter(function (x) { return x.i === T.d; })[0];
     var later = S.days.filter(function (x) { return x.i > T.d; })[0] || null;
@@ -98,6 +106,7 @@
       if (nx) return { ph: 'break', D: D, next: nx, prev: its[its.indexOf(nx) - 1] };
       return { ph: 'done', D: D, nextDay: later };
     }
+    if (D) return { ph: 'free', D: D, nextDay: later };
     if (later) return { ph: 'off', nextDay: later };
     return { ph: 'stale' };
   }
@@ -139,6 +148,15 @@
             it.note ? el('span', { class: 'nn', lang: LA, text: it.note }) : null
           ]);
         }
+        // what fills a day with no classes, linked to its course page
+        function whole(A) {
+          var link = A.C.slug ? 'course.html?c=' + A.C.slug : null;
+          return el('div', { class: 'nit', style: '--cc:' + A.C.color }, [
+            A.C.ar ? el('span', { class: 'nl', lang: LA, text: A.C.ar }) : null,
+            link ? el('a', { class: 'nc', href: link, lang: LA, text: A.t }) : el('b', { class: 'nc', lang: LA, text: A.t }),
+            A.note ? el('span', { class: 'nn', lang: LA, text: A.note }) : null
+          ]);
+        }
         if (st.ph === 'now' || st.ph === 'before' || st.ph === 'break') {
           var focus = st.ph === 'now' ? st.cur : st.next;
           var svg = '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" class="rt"/><circle cx="50" cy="50" r="44" class="rf" stroke-dasharray="' + R.toFixed(1) + '" stroke-dashoffset="' + R.toFixed(1) + '"/></svg>';
@@ -150,20 +168,22 @@
           if (st.ph === 'now' && st.next) col.appendChild(el('div', { class: 'nnext' }, [el('span', { class: 'nl', text: ar ? 'بعدها' : 'Then' }), el('span', { lang: LA, text: st.next.C.ar + (st.next.t && st.next.t !== st.next.C.ar ? ' · ' + st.next.t : '') }), el('span', { class: 'nm', text: hm(st.next.a) })]));
           if (st.ph === 'now' && !st.next) col.appendChild(el('div', { class: 'nnext' }, [el('span', { class: 'nl', text: ar ? 'آخر حصة اليوم' : 'Last class today' })]));
           body.appendChild(col);
-        } else if (st.ph === 'done' || st.ph === 'off') {
+        } else if (st.ph === 'done' || st.ph === 'off' || st.ph === 'free') {
           var Dn = st.nextDay;
           body.appendChild(el('div', { class: 'nidle' }, [
             el('b', { text: st.ph === 'done' ? (ar ? 'انتهت حصص اليوم' : 'Classes are over for today')
+              : st.ph === 'free' ? (ar ? 'لا حصص اليوم' : 'No classes today')
               : wday(T.d) >= 5 ? (ar ? 'لا حصص اليوم، إجازة نهاية الأسبوع' : 'No classes today: weekend')
               : (ar ? 'جدول اليوم لم يُضف بعد' : 'Today\'s schedule is not up yet') }),
-            Dn ? el('span', { text: (Dn.i - T.d === 1 ? (ar ? 'غداً' : 'Tomorrow') : (st.ph === 'off' && wday(T.d) < 5 ? (ar ? 'الجدول المنشور يبدأ ' : 'The published week starts ') + gdate(Dn.i) : DAY[wday(Dn.i)])) + (ar ? '، أول حصة ' : ', first class ') + hm(Dn.items[0].a) }) : el('span', { text: ar ? 'انتهى جدول هذا الأسبوع.' : 'This week\'s schedule is over.' })
+            Dn ? el('span', { text: (Dn.i - T.d === 1 ? (ar ? 'غداً' : 'Tomorrow') : (st.ph === 'off' && wday(T.d) < 5 ? (ar ? 'الجدول المنشور يبدأ ' : 'The published week starts ') + gdate(Dn.i) : DAY[wday(Dn.i)])) + (Dn.items.length ? (ar ? '، أول حصة ' : ', first class ') + hm(Dn.items[0].a) : (ar ? '، لا حصص' : ', no classes')) }) : st.ph === 'free' ? null : el('span', { text: ar ? 'انتهى جدول هذا الأسبوع.' : 'This week\'s schedule is over.' })
           ]));
-          if (Dn) body.appendChild(el('div', { class: 'ncol' }, [item(Dn.items[0])]));
+          var show = st.ph === 'free' ? st.D : Dn;
+          if (show) body.appendChild(el('div', { class: 'ncol' }, [show.items.length ? item(show.items[0]) : whole(show.allDay)]));
         } else {
           body.appendChild(el('div', { class: 'nidle' }, [el('b', { text: ar ? 'لم يُنشر جدول هذا الأسبوع بعد' : 'This week\'s schedule is not up yet' }), el('span', { text: ar ? 'يظهر هنا حين يُضاف.' : 'It will show here once added.' })]));
         }
         var D = st.D;
-        if (D && D.allDay) card.appendChild(el('p', { class: 'nall', lang: LA }, [el('b', { text: ar ? 'طوال اليوم: ' : 'All day: ' }), D.allDay.t + ' (' + span2(mins(D.allDay.from), mins(D.allDay.to)) + ')']));
+        if (D && D.allDay && D.items.length) card.appendChild(allDay(D.allDay));
         card.appendChild(el('a', { class: 'nmore', href: 'schedule.html' }, [ar ? 'جدول الأسبوع كاملاً' : 'The whole week', el('span', { html: N.ICON.fwd })]));
       }
       // the ring is ~96px inside on phones: smaller type for long readings (h:mm:ss)
@@ -220,7 +240,7 @@
         }
         return S.days.indexOf(nx || S.days[0]);
       }
-      var cur = autoDay(T), mine = false;
+      var cur = autoDay(T), mine = false, wk = S.days[0].week || S.week;
       var tabs = el('div', { class: 'wtabs', role: 'tablist' });
       var panel = el('div', { class: 'wpanel', role: 'tabpanel' });
       var legend = el('ul', { class: 'wlegend' });
@@ -234,14 +254,24 @@
       main.appendChild(el('div', { class: 'wtop' }, [clkLine, tabs]));
       main.appendChild(panel);
       main.appendChild(legend);
-      main.appendChild(el('p', { class: 'wsrc muted', text: (ar ? 'المصدر: ' : 'Source: ') + S.source + (ar ? '. الأوقات بتوقيت الرياض.' : '. Times are Riyadh time.') }));
+      main.appendChild(el('p', { class: 'wsrc muted', text: (ar ? 'المصدر: ' : 'Source: ') + S.source + (ar ? '، الأسبوع ' + fmt(wk) + '. الأوقات بتوقيت الرياض.' : ', week ' + wk + '. Times are Riyadh time.') }));
       var nowLine = null;
       function show(k) {
         cur = k; var D = S.days[k];
         [].forEach.call(tabs.children, function (b, j) { b.setAttribute('aria-selected', String(j === k)); });
         panel.innerHTML = ''; nowLine = null;
         panel.appendChild(el('div', { class: 'wday' }, [el('h2', { class: 'h-font', text: gdate(D.i) }), el('span', { text: hijri(D.i) })]));
-        if (D.allDay) panel.appendChild(el('p', { class: 'nall', lang: LA }, [el('b', { text: ar ? 'طوال اليوم: ' : 'All day: ' }), D.allDay.t + ' (' + span2(mins(D.allDay.from), mins(D.allDay.to)) + ')']));
+        if (!D.items.length) { // a day with no classes: what fills it, in one card
+          var A = D.allDay;
+          panel.appendChild(el('div', { class: 'wcd wfree', style: '--cc:' + A.C.color }, [
+            A.C.ar ? el('span', { class: 'wp', lang: LA, text: A.C.ar }) : null,
+            A.C.slug ? el('a', { class: 'wc', href: 'course.html?c=' + A.C.slug, lang: LA, text: A.t }) : el('b', { class: 'wc', lang: LA, text: A.t }),
+            A.note ? el('span', { class: 'wnote', lang: LA, text: A.note }) : null,
+            el('span', { class: 'whall', text: ar ? 'لا حصص في البرنامج لهذا اليوم' : 'No classes in the programme for this day' })
+          ]));
+          return;
+        }
+        if (D.allDay) panel.appendChild(allDay(D.allDay));
         var ol = el('ol', { class: 'wline' });
         D.items.forEach(function (it, j) {
           var prev = D.items[j - 1];

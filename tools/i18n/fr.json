@@ -1328,5 +1328,12 @@
 "para. {0}/f–l": "par. {0}/f–l",
 "para. {0}/g": "par. {0}/g",
 "para. {0}/i–w": "par. {0}/i–w",
-"Moved from {0} {1} {2}, per the week {3} schedule": "Déplacée du {0} {1} {2}, selon le programme de la semaine {3}"
+"Moved from {0} {1} {2}, per the week {3} schedule": "Déplacée du {0} {1} {2}, selon le programme de la semaine {3}",
+"Periods {0}–{1}": "Séances {0} à {1}",
+"Periods {0} & {1}": "Séances {0} et {1}",
+"Tomorrow, no classes": "Demain, pas de cours",
+"{0}, no classes": "{0}, pas de cours",
+"No classes in the programme for this day": "Aucun cours au programme ce jour-là",
+"Programme hebdomadaire du master en sciences militaires ({0}), semestre {1}, week {2}. Times are Riyadh time.": "Programme hebdomadaire du master en sciences militaires ({0}), semestre {1}, semaine {2}. Les heures sont celles de Riyad.",
+"Tomorrow, first class {0}": "Demain, premier cours à {0}"
 }

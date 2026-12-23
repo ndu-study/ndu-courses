@@ -1,5 +1,5 @@
 {
- "source": "البرنامج الأسبوعي لبرنامج ماجستير العلوم العسكرية (٥٣)، الفصل الأكاديمي الثالث، الأسبوع ١٨",
+ "source": "البرنامج الأسبوعي لبرنامج ماجستير العلوم العسكرية (٥٣)، الفصل الأكاديمي الثالث",
  "week": 18,
  "sem": 3,
  "tz": "Asia/Riyadh",
@@ -118,12 +118,21 @@
    "color": "#556B2F",
    "en": "Land Forces Military Capabilities",
    "fr": "Capacités militaires des forces terrestres"
+  },
+  "sea": {
+   "ar": "القدرات العسكرية للقوات البحرية",
+   "id": "c10",
+   "slug": "mc",
+   "color": "#0C6876",
+   "en": "Naval Forces Military Capabilities",
+   "fr": "Capacités militaires des forces navales"
   }
  },
  "days": [
   {
    "date": "2026-12-20",
    "dateH": "11/07/1448",
+   "week": 18,
    "items": [
     {
      "p": [
@@ -180,6 +189,7 @@
   {
    "date": "2026-12-21",
    "dateH": "12/07/1448",
+   "week": 18,
    "items": [
     {
      "p": [
@@ -235,6 +245,7 @@
   {
    "date": "2026-12-22",
    "dateH": "13/07/1448",
+   "week": 18,
    "items": [
     {
      "p": [
@@ -291,6 +302,7 @@
   {
    "date": "2026-12-23",
    "dateH": "14/07/1448",
+   "week": 18,
    "items": [
     {
      "p": [
@@ -348,6 +360,7 @@
   {
    "date": "2026-12-24",
    "dateH": "15/07/1448",
+   "week": 18,
    "items": [
     {
      "p": [
@@ -500,10 +513,6 @@
    "en": "Operational Art and Design course survey",
    "fr": "Questionnaire d'évaluation du cours d'art opératif et design opérationnel"
   },
-  "البرنامج الأسبوعي لبرنامج ماجستير العلوم العسكرية (٥٣)، الفصل الأكاديمي الثالث، الأسبوع ١٧": {
-   "en": "Weekly programme of the Master of Military Sciences (53), semester 3, week 17",
-   "fr": "Programme hebdomadaire du master en sciences militaires (53), semestre 3, semaine 17"
-  },
   "العقيد الركن/ عبدالله بن حجاج العتيبي": {
    "en": "Staff Colonel Abdullah bin Hajjaj Al-Otaibi",
    "fr": "Colonel d'état-major Abdullah bin Hajjaj Al-Otaibi"
@@ -564,9 +573,69 @@
    "en": "General concepts of land forces",
    "fr": "Notions générales sur les forces terrestres"
   },
-  "البرنامج الأسبوعي لبرنامج ماجستير العلوم العسكرية (٥٣)، الفصل الأكاديمي الثالث، الأسبوع ١٨": {
-   "en": "Weekly programme of the Master of Military Sciences (53), semester 3, week 18",
-   "fr": "Programme hebdomadaire du master en sciences militaires (53), semestre 3, semaine 18"
+  "العقيد الركن/ خالد آل شايع": {
+   "en": "Staff Colonel Khalid Al Shaya",
+   "fr": "Colonel d'état-major Khalid Al Shaya"
+  },
+  "المقدم الركن/ بدر السفياني": {
+   "en": "Staff Lieutenant Colonel Badr Al-Sufyani",
+   "fr": "Lieutenant-colonel d'état-major Badr Al-Sufyani"
+  },
+  "العقيد البحري الركن/ بندر الحافي": {
+   "en": "Staff Captain (Navy) Bandar Al-Hafi",
+   "fr": "Capitaine de vaisseau d'état-major Bandar Al-Hafi"
+  },
+  "العميد البحري الركن/ ناصر الشهراني": {
+   "en": "Staff Commodore Nasser Al-Shahrani",
+   "fr": "Contre-amiral d'état-major Nasser Al-Shahrani"
+  },
+  "التعداد الصباحي الساعة ٠٧:٢٠": {
+   "en": "Morning roll call at 07:20",
+   "fr": "Appel du matin à 07:20"
+  },
+  "أحكام العمليات الاستخباراتية في الحرب": {
+   "en": "Rulings on intelligence operations in war",
+   "fr": "Les règles relatives aux opérations de renseignement en temps de guerre"
+  },
+  "قيادة العنصر البري بالقوات المشتركة": {
+   "en": "The joint force land component command",
+   "fr": "Le commandement de la composante terrestre de la force interarmées"
+  },
+  "العمليات البرية المشتركة": {
+   "en": "Joint land operations",
+   "fr": "Les opérations terrestres interarmées"
+  },
+  "مقدمة إلى العمليات البحرية المشتركة": {
+   "en": "Introduction to joint naval operations",
+   "fr": "Introduction aux opérations navales interarmées"
+  },
+  "المجال البحري": {
+   "en": "The maritime domain",
+   "fr": "Le domaine maritime"
+  },
+  "ندوة القوات البرية (دارسي البرنامج)": {
+   "en": "Land Forces seminar (programme students)",
+   "fr": "Séminaire des forces terrestres (stagiaires du programme)"
+  },
+  "تنظيم العمليات البحرية المشتركة": {
+   "en": "Organising joint naval operations",
+   "fr": "Organisation des opérations navales interarmées"
+  },
+  "القيادة والسيطرة على العمليات البحرية": {
+   "en": "Command and control of naval operations",
+   "fr": "Commandement et contrôle des opérations navales"
+  },
+  "تنظيم العمليات البحرية المشتركة، والقيادة والسيطرة على العمليات البحرية": {
+   "en": "Organising joint naval operations, and command and control of naval operations",
+   "fr": "Organisation des opérations navales interarmées, et commandement et contrôle des opérations navales"
+  },
+  "يوم الباحث": {
+   "en": "Researcher day",
+   "fr": "Journée du chercheur"
+  },
+  "البرنامج الأسبوعي لبرنامج ماجستير العلوم العسكرية (٥٣)، الفصل الأكاديمي الثالث": {
+   "en": "Weekly programme of the Master of Military Sciences (53), semester 3",
+   "fr": "Programme hebdomadaire du master en sciences militaires (53), semestre 3"
   }
  },
  "_i18nNote": "Each Arabic text shown in the schedule (topic, lecturer, hall, note, source) needs a line here with its English and French; a missing line falls back to Arabic."

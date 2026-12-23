@@ -926,6 +926,9 @@ html[dir=rtl] .wtime{align-items:flex-start}
 .wcd .wby{font-size:13px;color:var(--mut)}
 .wcd .wnote{font-size:13px;font-weight:700;color:var(--bad)}
 .wcd .whall{align-self:flex-start;margin-top:4px;font-size:12.5px;background:var(--soft);border-radius:99px;padding:1px 10px;color:var(--mut)}
+/* a day with no classes (the researcher day): one card, no times beside it */
+.wcd.wfree{margin-inline-start:0;padding:16px 18px 18px;gap:4px}
+.wfree .wc{font-size:22px}
 .wcd .wbar{position:absolute;bottom:0;inset-inline-start:0;height:4px;background:var(--bad);width:0;transition:width 1s linear}
 .wit.ex .wcd{background:var(--bad-bg);border-color:#E8B4AE;border-inline-start-color:var(--bad)}
 .wit.over .wcd{opacity:.55}.wit.over::before{background:var(--cc)}
