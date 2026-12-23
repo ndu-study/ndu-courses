@@ -16,5 +16,6 @@
   { "date": "2026-12-18", "course": "mc", "type": "exam", "file": "course.html?c=mc" },
   { "date": "2026-12-20", "course": "mc", "type": "summary", "text": { "ar": "نسخة محدّثة من دليل المراجعة الشامل لمقرر القدرات العسكرية", "en": "Updated version of the Military Capabilities full review guide" }, "file": "files/mc/review-guide.pdf" },
   { "date": "2026-12-21", "course": "mc", "type": "bank", "file": "course.html?c=mc" },
-  { "date": "2026-12-22", "course": "mc", "type": "summary", "text": { "ar": "نسخة محدّثة من دليل المراجعة الشامل لمقرر القدرات العسكرية", "en": "Updated version of the Military Capabilities full review guide" }, "file": "files/mc/review-guide.pdf" }
+  { "date": "2026-12-22", "course": "mc", "type": "summary", "text": { "ar": "نسخة محدّثة من دليل المراجعة الشامل لمقرر القدرات العسكرية", "en": "Updated version of the Military Capabilities full review guide" }, "file": "files/mc/review-guide.pdf" },
+  { "date": "2026-12-23", "course": "mc", "type": "file", "text": { "ar": "النص الكامل للكراريس الثلاثة في مقرر القدرات العسكرية", "en": "Full text of the three Military Capabilities booklets" }, "file": "files/mc/full-text.pdf" }
 ]

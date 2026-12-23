@@ -871,6 +871,18 @@
      "shape": "portrait"
     },
     {
+     "key": "full",
+     "ar": "النص الكامل للكراريس الثلاثة",
+     "en": "Full text of the three booklets",
+     "dar": "نص فصول الكراريس الثلاثة كاملاً، منقولاً منها ومرتّباً في نقاط للمذاكرة مع أشكالها: قوة الجو والفضاء، والقوة البرية المشتركة، والقوة البحرية المشتركة، مع قائمتي اختصارات القوتين البرية والبحرية.",
+     "den": "The full text of the three booklets’ chapters, taken from the booklets and set out in points for study, with their figures: air and space forces, joint land forces and joint naval forces, plus the land and naval lists of abbreviations.",
+     "href": "files/mc/full-text.pdf",
+     "thumb": "assets/img/mc-thumb-full-text.webp",
+     "pages": 141,
+     "mb": 5.3,
+     "shape": "portrait"
+    },
+    {
      "key": "disc",
      "ar": "متطلبات حلقات النقاش",
      "en": "Discussion seminar requirements",
