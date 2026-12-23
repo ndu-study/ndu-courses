@@ -590,6 +590,7 @@ window.NDU_FR = {
   "Mistakes to review": "Erreurs à revoir",
   "modern trends in leadership (transformational, values-based, objectives-based and digital leadership, change management, problem solving, crisis and risk management, negotiation and dealing with the media)": "les tendances modernes du leadership (leadership transformationnel, fondé sur les valeurs, par objectifs et numérique, conduite du changement, résolution de problèmes, gestion des crises et des risques, négociation et relations avec les médias)",
   "more than {0}, not possible": "plus de {0}, impossible",
+  "Moved from {0} {1} {2}, per the week {3} schedule": "Déplacée du {0} {1} {2}, selon le programme de la semaine {3}",
   "Multiple choice": "Choix multiple",
   "multiple choice": "choix multiple",
   "Multiple-choice and true-or-false questions": "Questions à choix multiples et vrai ou faux",

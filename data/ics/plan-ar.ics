@@ -135,13 +135,15 @@ DESCRIPTION:اختبار مقرر الفن والتصميم العمليا
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:plan-research-20261227-19@ndu-courses
+UID:plan-research-20261231-19@ndu-courses
 DTSTAMP:20261208T000000Z
-DTSTART;VALUE=DATE:20261227
-DTEND;VALUE=DATE:20261228
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
 TRANSP:TRANSPARENT
 SUMMARY:يوم باحث
-DESCRIPTION:الأسبوع ١٩ · ١٨ / ٠٧ / ١٤٤٨هـ
+DESCRIPTION:الأسبوع ١٩ · ٢٢ / ٠٧ / ١٤٤٨هـ\nنُقل م
+ ن الأحد ٢٧ ديسمبر بحسب البرنامج الأسبوعي
+  للأسبوع ١٩
 END:VEVENT
 BEGIN:VEVENT
 UID:plan-due-20270105-4@ndu-courses

@@ -379,11 +379,15 @@
     },
     {
       "w": 19,
-      "date": "2026-12-27",
-      "dateH": "18/07/1448",
+      "date": "2026-12-31",
+      "dateH": "22/07/1448",
       "type": "research",
       "ar": "يوم باحث",
-      "en": "Research day"
+      "en": "Research day",
+      "note": {
+        "ar": "نُقل من الأحد ٢٧ ديسمبر بحسب البرنامج الأسبوعي للأسبوع ١٩",
+        "en": "Moved from Sunday 27 December, per the week 19 schedule"
+      }
     },
     {
       "w": 20,
