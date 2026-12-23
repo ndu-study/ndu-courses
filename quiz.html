@@ -6,9 +6,9 @@
 <meta name="theme-color" content="#0A4644">
 <title>بنك الأسئلة — مكتبة المقررات</title>
 <link rel="icon" href="assets/img/crest-color.png">
-<link rel="stylesheet" href="css/site.css?v=20261223a">
+<link rel="stylesheet" href="css/site.css?v=20261223b">
 <script src="js/config.js"></script>
-<script src="js/app.js?v=20261223a"></script>
+<script src="js/app.js?v=20261223b"></script>
 </head>
 <body>
 <header id="top"></header>
@@ -300,6 +300,9 @@
     // the gold tag of course.html, on every question from last year's exam points, in every mode but the Course 52
     // exam test: there every question is one, so the tags show its chapter instead
     function pastTag() { return el('span', { class: 'ptag', lang: N.UI, dir: 'auto', text: ar ? 'تحديد اختبار الدورة (٥٢)' : 'Course 52 exam' }); }
+    // «مهم», in every mode, on a question about a point named in this year's exam scope (scope:true in the bank). It
+    // comes right after the question's kind and is never cut short, so it is seen on the narrowest phone too
+    function impTag() { return el('span', { class: 'ptag imp', lang: N.UI, dir: 'auto', text: ar ? 'مهم' : 'Important' }); }
     function show() {
       counter(false);
       var q = queue[i], tf = q.t === 'tf';
@@ -307,7 +310,7 @@
       var ansIdx = rightIndex(q);
       card.innerHTML = '';
       var s = secById[q.s];
-      var tags = [el('span', { class: 'qtype', lang: N.UI, dir: 'auto', text: qKind(tf) }), mode === 'topic' ? null : el('span', { class: 'qtopic', lang: N.UI, dir: 'auto', text: mode === 'past' ? N.chNo(M, bank, String(s.ch)) : N.secT(s) })];
+      var tags = [el('span', { class: 'qtype', lang: N.UI, dir: 'auto', text: qKind(tf) }), q.scope ? impTag() : null, mode === 'topic' ? null : el('span', { class: 'qtopic', lang: N.UI, dir: 'auto', text: mode === 'past' ? N.chNo(M, bank, String(s.ch)) : N.secT(s) })];
       if (s && s.past && mode !== 'past') tags.push(pastTag());
       if (rv && rv.streak[q.id] === 1) tags.push(el('span', { class: 'qstreak', lang: N.UI, dir: 'auto', text: ar ? 'أجبت عنه صحيحاً مرة، بقيت مرة' : 'Answered right once, one more to go' }));
       var tools = qtools(q, true);
@@ -709,6 +712,7 @@
           body.appendChild(el('div', { class: 'qmain' }, [
             el('div', { class: 'qhead' }, [el('div', { class: 'qtags' }, [
               el('span', { class: 'qtype', lang: N.UI, dir: 'auto', text: (ar ? 'السؤال ' + fmt(x.i + 1) + ' من ' + fmt(x.ids.length) : 'Question ' + (x.i + 1) + ' of ' + x.ids.length) + ' · ' + qKind(tf) }),
+              q.scope ? impTag() : null,
               el('span', { class: 'qtopic', lang: N.UI, dir: 'auto', text: N.secT(secById[q.s]) }),
               secById[q.s] && secById[q.s].past ? pastTag() : null
             ]), qtools(q, false, palette)]),
@@ -779,7 +783,7 @@
           missed.forEach(function (m) {
             var q = m.q, tf = q.t === 'tf', opts = tf ? ['صح', 'خطأ'] : q.o, ri = rightIndex(q);
             ul.appendChild(el('li', null, [
-              el('p', { class: 'xq', text: q.q }),
+              el('p', { class: 'xq' }, [q.q, q.scope ? impTag() : null]),
               el('p', { class: 'xa bad', text: m.k == null ? 'لم تُجب' : 'إجابتك: (' + LET[m.k] + ') ' + opts[m.k] }),
               el('p', { class: 'xa good', text: 'الصحيحة: (' + LET[ri] + ') ' + opts[ri] }),
               el('p', { class: 'xe' }, N.marked(q.e)),

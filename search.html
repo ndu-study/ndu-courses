@@ -7,9 +7,9 @@
 <title>البحث في المقررات — مكتبة المقررات</title>
 <meta name="description" content="ابحث عن أي كلمة في أسئلة مقررات ماجستير العلوم العسكرية وملخصاتها.">
 <link rel="icon" href="assets/img/crest-color.png">
-<link rel="stylesheet" href="css/site.css?v=20261223a">
+<link rel="stylesheet" href="css/site.css?v=20261223b">
 <script src="js/config.js"></script>
-<script src="js/app.js?v=20261223a"></script>
+<script src="js/app.js?v=20261223b"></script>
 </head>
 <body>
 <header id="top"></header>
@@ -278,6 +278,7 @@
       el('p', { class: 'smeta', dir: ar ? 'rtl' : 'ltr', lang: N.UI }, [
         el('span', { class: 'ctag', text: ar ? x.c.ar : x.c.en }),
         el('span', { class: 'qtype', text: tf ? T.tf : T.mc }),
+        q.scope ? el('span', { class: 'ptag imp', text: ar ? 'مهم' : 'Important' }) : null, // the same tag as in the quiz
         el('span', { text: (ar ? x.ch : N.chNo(x.c, { chapters: {} }, x.s.ch) + ((x.c.chaptersEn || {})[x.s.ch] ? ' — ' + x.c.chaptersEn[x.s.ch] : '')) + ' · ' + N.secT(x.s) })
       ]),
       el('p', { class: 'sq-t' }, [hl(q.q, res)]),

@@ -463,6 +463,7 @@ window.NDU_FR = {
   "If you keep your level": "Si vous gardez votre niveau",
   "if you pick your mark in a course, it is used as it is instead of the grade's range. The range narrows, and becomes a single figure once every graded course has a mark.": "si vous choisissez votre note dans un cours, elle est utilisée telle quelle au lieu de la plage de la lettre. La plage se resserre, et devient une valeur unique dès que chaque cours noté a une note.",
   "IHL, Ch. {0}": "DIH, chap. {0}",
+  "Important": "Important",
   "in a course, pick it under the grade and it is used instead of the range.": "dans un cours, choisissez-la sous la lettre et elle remplace la plage.",
   "in each course:": "dans chaque cours :",
   "In lessons {0} and {1} each step is explained, then applied in the academic teams": "Aux leçons {0} et {1}, chaque étape est expliquée puis appliquée dans les équipes pédagogiques",
