@@ -1336,5 +1336,7 @@
 "{0}, no classes": "{0}, pas de cours",
 "No classes in the programme for this day": "Aucun cours au programme ce jour-là",
 "Programme hebdomadaire du master en sciences militaires ({0}), semestre {1}, week {2}. Times are Riyadh time.": "Programme hebdomadaire du master en sciences militaires ({0}), semestre {1}, semaine {2}. Les heures sont celles de Riyad.",
-"Tomorrow, first class {0}": "Demain, premier cours à {0}"
+"Tomorrow, first class {0}": "Demain, premier cours à {0}",
+"The tag": "L'étiquette",
+"marks some air and space questions. A question without it may still be in the exam.": "figure sur certaines questions des forces aériennes et spatiales. Une question sans elle peut quand même être posée à l'examen."
 }

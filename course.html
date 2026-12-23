@@ -6,10 +6,10 @@
 <meta name="theme-color" content="#0A4644">
 <title>صفحة المقرر — مكتبة المقررات</title>
 <link rel="icon" href="assets/img/crest-color.png">
-<link rel="stylesheet" href="css/site.css?v=20261223b">
+<link rel="stylesheet" href="css/site.css?v=20261223c">
 <script src="js/config.js"></script>
-<script src="js/app.js?v=20261223b"></script>
-<script src="js/plan.js?v=20261223b"></script>
+<script src="js/app.js?v=20261223c"></script>
+<script src="js/plan.js?v=20261223c"></script>
 </head>
 <body>
 <header id="top"></header>
@@ -251,6 +251,8 @@
         ]),
         el('p', { class: 'intro', text: ar ? 'افتح الفصل لترى مواضيعه. بعد كل إجابة يظهر الصواب وتعليله وموضعه في ' + BW.ar + '.' : 'Open a chapter to see its topics. After each answer you see the right choice, the reason, and where it is in the ' + BW.en + '.' }),
         M.bankNote ? el('p', { class: 'intro bnote', text: ar ? M.bankNote.ar : M.bankNote.en }) : null,
+        // what the tag on some of the questions says; the word between ⟦ ⟧ shows as the tag itself
+        M.tagNote ? el('p', { class: 'intro bnote' }, (ar ? M.tagNote.ar : M.tagNote.en).split(/[⟦⟧]/).map(function (x, i) { return i % 2 ? el('span', { class: 'ptag imp', text: x }) : x; })) : null,
         chl,
         pastCard,
         el('div', { class: 'modes' }, [

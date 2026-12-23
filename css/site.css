@@ -848,8 +848,9 @@ html[lang=en] .mhead b{font-family:var(--body);font-weight:800;font-size:18px}
 .topics a.past{background:var(--cream);border-color:var(--cream-line)}
 .topics a.past .tn{font-weight:700;color:var(--gold-ink)}
 .ptag{display:inline-block;margin-inline-start:8px;font-size:12px;font-weight:700;color:#fff;background:var(--gold-fill);border-radius:99px;padding:1px 9px;vertical-align:middle}
-/* «مهم» on a question from this year's exam scope (quiz, exam simulation, search) */
-.smeta .ptag{margin:0}
+/* «مهم» on a question from this year's exam scope (quiz, exam simulation, search), and in the line that explains it on
+   the course page */
+.smeta .ptag,.bnote .ptag{margin:0}
 /* «review this chapter's mistakes», under the full chapter test, while the chapter has mistakes waiting */
 .topics a.rvch{background:var(--bad-bg);color:var(--bad-ink);font-weight:700}
 .topics a.rvch .tc{color:var(--bad);font-weight:700}
