@@ -293,7 +293,14 @@
         panel.appendChild(ol);
         mark();
       }
-      // today: colour what is over, fill the running class and draw the red "now" line
+      // the time now and, for a class, how long is left: under the running class, beside the running break
+      function nowTag(left) {
+        return el('div', { class: 'wnow' }, [
+          el('span', null, [ar ? 'الآن ' : 'Now ', el('b')]), ' ',
+          left ? el('span', null, ar ? ['بقي ', el('b')] : [el('b'), ' left']) : null
+        ]);
+      }
+      // today: colour what is over, fill the running class and tell the time there
       function mark() {
         var D = S.days[cur], t = now(), m = t.s / 60;
         [].forEach.call(panel.querySelectorAll('.wline > li'), function (li) {
@@ -302,9 +309,13 @@
           li.classList.toggle('on', on);
           var bar = li.querySelector('.wbar'); if (bar) bar.style.width = on ? ((m - a) / (b - a) * 100).toFixed(1) + '%' : '';
           var nl = li.querySelector('.wnow');
-          if (on && !nl) li.appendChild(nl = el('span', { class: 'wnow' }));
+          if (on && !nl) li.appendChild(nl = nowTag(li.classList.contains('wit')));
           if (!on && nl) nl.remove();
-          if (on) nl.textContent = (ar ? 'الآن ' : 'Now ') + hm(Math.floor(m)) + (li.classList.contains('wit') ? (ar ? ' · بقي ' : ' · ') + clock((b - m) * 60) + (ar ? '' : ' left') : '');
+          if (on) {
+            var f = nl.querySelectorAll('b');
+            f[0].textContent = hm(Math.floor(m));
+            if (f[1]) f[1].textContent = clock((b - m) * 60);
+          }
         });
       }
       // keep the chosen day's tab in sight: on phones the bar scrolls sideways and Thursday sits past its edge.
