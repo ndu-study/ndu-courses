@@ -871,6 +871,18 @@
      "shape": "portrait"
     },
     {
+     "key": "maps",
+     "ar": "الخرائط الذهنية",
+     "en": "Mind maps",
+     "dar": "٢٦ خريطة ذهنية لفصول الكراريس الثلاثة: قوة الجو والفضاء، والقوة البرية المشتركة، والقوة البحرية المشتركة. ومعها خرائط «ما قد يلتبس»، وجدول يربط المفاهيم بين الكراريس الثلاثة، ومفتاح الأعداد.",
+     "den": "26 mind maps of the three booklets’ chapters: air and space forces, joint land forces and joint naval forces. With them come maps of points that are easily confused, a table linking the concepts across the three booklets, and a key to the numbers.",
+     "href": "files/mc/mind-maps.pdf",
+     "thumb": "assets/img/mc-thumb-mind-maps.webp",
+     "pages": 38,
+     "mb": 2.9,
+     "shape": "landscape"
+    },
+    {
      "key": "full",
      "ar": "النص الكامل للكراريس الثلاثة",
      "en": "Full text of the three booklets",
