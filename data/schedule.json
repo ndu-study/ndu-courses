@@ -156,7 +156,6 @@
      ],
      "c": "ad",
      "t": "مفاهيم عامة للدفاع الجوي في العمليات المشتركة",
-     "by": "العقيد الركن/ عبدالله بن حجاج العتيبي",
      "hall": "الدرعية"
     },
     {
@@ -165,7 +164,6 @@
      ],
      "c": "ad",
      "t": "مفاهيم عامة للدفاع الجوي في العمليات المشتركة",
-     "by": "العقيد الركن/ عبدالله بن حجاج العتيبي",
      "hall": "الدرعية"
     },
     {
@@ -221,7 +219,6 @@
      ],
      "c": "ad",
      "t": "إجراءات إدارة المعركة الجوية",
-     "by": "العميد الركن/ سلطان الحربي",
      "hall": "الدرعية"
     },
     {
@@ -253,7 +250,6 @@
      ],
      "c": "aero",
      "t": "مفاهيم عامة لقوات الجو والفضاء",
-     "by": "العقيد الركن/ عبدالله بن حجاج العتيبي",
      "hall": "الدرعية"
     },
     {
@@ -262,7 +258,6 @@
      ],
      "c": "aero",
      "t": "تنظيم قوات الجو والفضاء",
-     "by": "المستشار/ محمد الشريف",
      "hall": "الدرعية"
     },
     {
@@ -310,7 +305,6 @@
      ],
      "c": "aero",
      "t": "قوات الجو والفضاء في العمليات المشتركة",
-     "by": "العقيد الركن/ عبدالله بن حجاج العتيبي",
      "hall": "الدرعية"
     },
     {
@@ -319,7 +313,6 @@
      ],
      "c": "aero",
      "t": "قوات الجو والفضاء في العمليات المشتركة",
-     "by": "العقيد الركن/ عبدالله بن حجاج العتيبي",
      "hall": "الدرعية"
     },
     {
@@ -344,7 +337,6 @@
      ],
      "c": "srf",
      "t": "أسس وتصنيف واستخدام قوة الصواريخ الاستراتيجية",
-     "by": "المقدم الركن/ عبدالعزيز القحطاني",
      "hall": "الدرعية"
     },
     {
@@ -368,7 +360,6 @@
      ],
      "c": "land",
      "t": "مفاهيم عامة للقوات البرية",
-     "by": "العميد الركن/ علوش العتيبي",
      "hall": "الدرعية"
     },
     {
@@ -394,7 +385,6 @@
      ],
      "c": "land",
      "t": "ضيف محاضر",
-     "by": "قائد العنصر البري",
      "hall": "الدرعية"
     }
    ]
@@ -427,7 +417,6 @@
      ],
      "c": "land",
      "t": "قيادة العنصر البري بالقوات المشتركة",
-     "by": "العقيد الركن/ خالد آل شايع",
      "hall": "الدرعية"
     },
     {
@@ -436,7 +425,6 @@
      ],
      "c": "land",
      "t": "قيادة العنصر البري بالقوات المشتركة",
-     "by": "العقيد الركن/ خالد آل شايع",
      "hall": "الدرعية"
     },
     {
@@ -468,7 +456,6 @@
      ],
      "c": "land",
      "t": "العمليات البرية المشتركة",
-     "by": "المقدم الركن/ بدر السفياني",
      "note": "التعداد الصباحي الساعة ٠٧:٢٠",
      "hall": "الدرعية"
     },
@@ -478,7 +465,6 @@
      ],
      "c": "land",
      "t": "العمليات البرية المشتركة",
-     "by": "المقدم الركن/ بدر السفياني",
      "hall": "الدرعية"
     },
     {
@@ -512,7 +498,6 @@
      ],
      "c": "sea",
      "t": "مقدمة إلى العمليات البحرية المشتركة",
-     "by": "العقيد البحري الركن/ منصور المزيد",
      "note": "التعداد الصباحي الساعة ٠٧:٢٠",
      "hall": "الدرعية"
     },
@@ -522,7 +507,6 @@
      ],
      "c": "sea",
      "t": "المجال البحري",
-     "by": "العقيد البحري الركن/ بندر الحافي",
      "hall": "الدرعية"
     },
     {
@@ -570,7 +554,6 @@
      ],
      "c": "sea",
      "t": "تنظيم العمليات البحرية المشتركة",
-     "by": "العقيد البحري الركن/ منصور المزيد",
      "note": "التعداد الصباحي الساعة ٠٧:٢٠",
      "hall": "الدرعية"
     },
@@ -580,7 +563,6 @@
      ],
      "c": "sea",
      "t": "القيادة والسيطرة على العمليات البحرية",
-     "by": "العميد البحري الركن/ ناصر الشهراني",
      "hall": "الدرعية"
     },
     {
@@ -622,30 +604,6 @@
   }
  ],
  "i18n": {
-  "العقيد البحري الركن/ منصور المزيد": {
-   "en": "Staff Captain (Navy) Mansour Al-Mazyad",
-   "fr": "Capitaine de vaisseau d'état-major Mansour Al-Mazyad"
-  },
-  "العقيد الركن/ سعد العتيبي": {
-   "en": "Staff Colonel Saad Al-Otaibi",
-   "fr": "Colonel d'état-major Saad Al-Otaibi"
-  },
-  "العقيد الطيار الركن/ عايض عسيري": {
-   "en": "Staff Colonel (Pilot) Ayedh Asiri",
-   "fr": "Colonel pilote d'état-major Ayedh Asiri"
-  },
-  "العقيد الطيران الركن/ عبدالرحمن القحطاني": {
-   "en": "Staff Colonel (Air) Abdulrahman Al-Qahtani",
-   "fr": "Colonel (air) d'état-major Abdulrahman Al-Qahtani"
-  },
-  "العميد الركن/ تركي الدوسري": {
-   "en": "Staff Brigadier General Turki Al-Dosari",
-   "fr": "Général de brigade d'état-major Turki Al-Dosari"
-  },
-  "العميد الطيران الركن/ علي العمري": {
-   "en": "Staff Brigadier General (Air) Ali Al-Omari",
-   "fr": "Général de brigade aérienne d'état-major Ali Al-Omari"
-  },
   "الدرعية": {
    "en": "Diriyah hall",
    "fr": "Salle Diriyah"
@@ -734,30 +692,6 @@
    "en": "Operational Art and Design course survey",
    "fr": "Questionnaire d'évaluation du cours d'art opératif et design opérationnel"
   },
-  "العقيد الركن/ عبدالله بن حجاج العتيبي": {
-   "en": "Staff Colonel Abdullah bin Hajjaj Al-Otaibi",
-   "fr": "Colonel d'état-major Abdullah bin Hajjaj Al-Otaibi"
-  },
-  "العميد الركن/ سلطان الحربي": {
-   "en": "Staff Brigadier General Sultan Al-Harbi",
-   "fr": "Général de brigade d'état-major Sultan Al-Harbi"
-  },
-  "المستشار/ محمد الشريف": {
-   "en": "Adviser Mohammed Al-Sharif",
-   "fr": "Conseiller Mohammed Al-Sharif"
-  },
-  "المقدم الركن/ عبدالعزيز القحطاني": {
-   "en": "Staff Lieutenant Colonel Abdulaziz Al-Qahtani",
-   "fr": "Lieutenant-colonel d'état-major Abdulaziz Al-Qahtani"
-  },
-  "العميد الركن/ علوش العتيبي": {
-   "en": "Staff Brigadier General Alloush Al-Otaibi",
-   "fr": "Général de brigade d'état-major Alloush Al-Otaibi"
-  },
-  "قائد العنصر البري": {
-   "en": "Land component commander",
-   "fr": "Commandant de la composante terrestre"
-  },
   "مفاهيم عامة للدفاع الجوي في العمليات المشتركة": {
    "en": "General concepts of air defence in joint operations",
    "fr": "Notions générales de défense aérienne dans les opérations interarmées"
@@ -793,22 +727,6 @@
   "مفاهيم عامة للقوات البرية": {
    "en": "General concepts of land forces",
    "fr": "Notions générales sur les forces terrestres"
-  },
-  "العقيد الركن/ خالد آل شايع": {
-   "en": "Staff Colonel Khalid Al Shaya",
-   "fr": "Colonel d'état-major Khalid Al Shaya"
-  },
-  "المقدم الركن/ بدر السفياني": {
-   "en": "Staff Lieutenant Colonel Badr Al-Sufyani",
-   "fr": "Lieutenant-colonel d'état-major Badr Al-Sufyani"
-  },
-  "العقيد البحري الركن/ بندر الحافي": {
-   "en": "Staff Captain (Navy) Bandar Al-Hafi",
-   "fr": "Capitaine de vaisseau d'état-major Bandar Al-Hafi"
-  },
-  "العميد البحري الركن/ ناصر الشهراني": {
-   "en": "Staff Commodore Nasser Al-Shahrani",
-   "fr": "Contre-amiral d'état-major Nasser Al-Shahrani"
   },
   "التعداد الصباحي الساعة ٠٧:٢٠": {
    "en": "Morning roll call at 07:20",
