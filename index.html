@@ -6,11 +6,11 @@
 <meta name="theme-color" content="#0A4644">
 <title>مكتبة المقررات — ماجستير العلوم العسكرية</title>
 <link rel="icon" href="assets/img/crest-color.png">
-<link rel="stylesheet" href="css/site.css?v=20261230a">
+<link rel="stylesheet" href="css/site.css?v=20261230b">
 <script src="js/config.js"></script>
-<script src="js/app.js?v=20261230a"></script>
-<script src="js/schedule.js?v=20261230a"></script>
-<script src="js/plan.js?v=20261230a"></script>
+<script src="js/app.js?v=20261230b"></script>
+<script src="js/schedule.js?v=20261230b"></script>
+<script src="js/plan.js?v=20261230b"></script>
 </head>
 <body class="home">
 <header id="top"></header>
@@ -94,7 +94,7 @@
     var K = 'ndu.welcome', on = false;
     try {
       var v = localStorage.getItem(K);
-      if (!v) { localStorage.setItem(K, 'seen'); sessionStorage.setItem(K, '1'); on = true; }
+      if (!v) { N.whenOpen(function () { localStorage.setItem(K, 'seen'); sessionStorage.setItem(K, '1'); }); on = true; }
       else on = v === 'seen' && sessionStorage.getItem(K) === '1';
     } catch (e) {}
     if (!on) return null;

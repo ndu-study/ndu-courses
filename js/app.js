@@ -703,12 +703,103 @@
     });
   }
 
+  /* ── the access code («الرقم السري») ──
+     One code, the same for every student, is asked for before any page shows, and once only on each device
+     (localStorage ndu.gate). js/config.js holds a salted, slowed digest of it (GATE) and never the code itself:
+     this repository is public. tools/gate/set-code.py writes that line. A new code asks every device again, and
+     without the line no code is asked for.
+     The page is drawn under the screen as usual (css: html.gated keeps it out of sight), so its address, a search,
+     a question and the student's progress are all as they were when the code is given. The «new password» page is
+     not held back when it is opened from its email: that link works once, and for an hour. */
+  var GATE = cfg.GATE, GKEY = 'ndu.gate', onOpen = [];
+  function codeGiven() {
+    try { if (localStorage.getItem(GKEY) === GATE.hash) return true; } catch (e) {}
+    return window.name === GKEY + ':' + GATE.hash; // a browser that stores nothing keeps it for this tab
+  }
+  function fromMail() { return /\/reset(\.html)?$/.test(location.pathname) && /[?#&](access_token|code|token_hash|error|error_code)=/.test(location.search + location.hash); }
+  var gated = !!(GATE && GATE.hash && window.crypto && crypto.subtle && window.TextEncoder) && !fromMail() && !codeGiven();
+  // fn runs once the page can be seen: now, or when the code is given
+  function whenOpen(fn) { if (gated) onOpen.push(fn); else fn(); }
+  // the code as typed: capitals or not, Arabic or Latin digits, with the spaces and unseen marks a copied message brings
+  function plainCode(v) {
+    return v.normalize('NFKC').replace(/[\s\u0000-\u001F\u007F-\u009F\u00AD\u061C\u200B-\u200F\u202A-\u202E\u2060-\u206F\uFEFF]/g, '')
+      .replace(/[٠-٩]/g, function (d) { return AR.indexOf(d); }).replace(/[۰-۹]/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d); }).toLowerCase();
+  }
+  function codeHash(v) {
+    var enc = new TextEncoder();
+    return crypto.subtle.importKey('raw', enc.encode(plainCode(v)), { name: 'PBKDF2' }, false, ['deriveBits']).then(function (k) {
+      return crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: enc.encode(GATE.salt), iterations: GATE.n }, k, 256);
+    }).then(function (b) { return Array.prototype.map.call(new Uint8Array(b), function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); });
+  }
+  function gate() {
+    var T = LANG === 'ar' ? {
+      code: 'الرقم السري للموقع', hint: 'رقم واحد لجميع الدارسين، غير كلمة مرور حسابك، ويُطلب مرة واحدة على هذا الجهاز.', show: 'إظهار الرقم', go: 'دخول',
+      bad: 'الرقم غير صحيح. اكتب رقم الموقع الذي وصلك، لا كلمة مرور حسابك.', kb: 'لوحة المفاتيح بالعربية. بدّلها إلى الإنجليزية ثم أعد كتابة الرقم.'
+    } : {
+      code: 'Site access code', hint: 'One code for all students, separate from your account password. You type it once on this device.', show: 'Show the code', go: 'Open the site',
+      bad: 'That code is not right. Type the site code you were given, not your account password.', kb: 'Your keyboard is in Arabic. Switch it to English, then type the code again.'
+    };
+    // a text field drawn as dots, not a password field: the browser would fill in the account's saved password here,
+    // or offer to replace it with the code. The email keyboard is the one that opens in Latin letters on a phone.
+    var inp = el('input', { id: 'gt-code', type: 'text', class: 'gt-code', dir: 'ltr', inputmode: 'email', autocomplete: 'off', autocapitalize: 'none', autocorrect: 'off', spellcheck: 'false', enterkeyhint: 'go', 'aria-describedby': 'gt-hint' });
+    var show = el('input', { type: 'checkbox', id: 'gt-show', onchange: function () { inp.classList.toggle('seen', show.checked); } });
+    var msg = el('p', { class: 'msg err', role: 'alert', hidden: true });
+    var go = el('button', { type: 'submit', class: 'btn pri big', text: T.go });
+    var form = el('form', { class: 'card raised', novalidate: true }, [
+      el('div', { class: 'field' }, [el('label', { for: 'gt-code', text: T.code }), inp]),
+      el('label', { class: 'showpw', for: 'gt-show' }, [show, ' ' + T.show]),
+      msg, go, el('p', { class: 'hint', id: 'gt-hint', text: T.hint })
+    ]);
+    var box = el('div', { class: 'gate', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'gt-h' }, [
+      el('img', { class: 'deco', src: 'assets/img/building-line.webp', alt: '', 'aria-hidden': 'true' }),
+      el('div', { class: 'gt-in' }, [
+        el('img', { class: 'gt-logo', src: 'assets/img/lockup-white.webp', alt: t('uni'), width: '145', height: '42' }),
+        el('h1', { class: 'h-font', id: 'gt-h', text: t('site') }), el('p', { class: 'gt-sub', text: t('program') }),
+        form, langRow(), el('p', { class: 'gt-note', text: t('disclaimer') })
+      ])
+    ]);
+    function say(v) { msg.textContent = v; msg.hidden = false; inp.focus(); inp.select(); }
+    function open() {
+      if (!gated) return;
+      gated = false;
+      document.documentElement.classList.remove('gated');
+      inp.blur(); box.classList.add('out'); setTimeout(function () { box.remove(); }, 200);
+      window.dispatchEvent(new Event('resize')); // the page has its scrollbar back: what it measured is measured again
+      onOpen.splice(0).forEach(function (fn) { try { fn(); } catch (e) {} });
+    }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (go.disabled) return;
+      if (!plainCode(inp.value)) return inp.focus();
+      go.disabled = true; msg.hidden = true;
+      codeHash(inp.value).then(function (h) {
+        go.disabled = false;
+        if (h !== GATE.hash) return say(/[\u0621-\u064A]/.test(inp.value) ? T.kb : T.bad);
+        try { localStorage.setItem(GKEY, h); } catch (x) { window.name = GKEY + ':' + h; }
+        open();
+      }, open); // a browser that cannot work the digest out does not keep its reader outside
+    });
+    // until then no key reaches the page behind (in a quiz, 1 to 4 and Enter answer the question); typing here goes on as usual
+    ['keydown', 'keyup', 'keypress'].forEach(function (k) { window.addEventListener(k, function (e) { if (gated) e.stopImmediatePropagation(); }, true); });
+    // given in another tab, or before coming back to this page
+    window.addEventListener('storage', function (e) { if (e.key === GKEY && codeGiven()) open(); });
+    window.addEventListener('pageshow', function () { if (codeGiven()) open(); });
+    document.body.insertBefore(box, document.body.firstChild);
+    if (window.matchMedia && matchMedia('(hover:hover) and (pointer:fine)').matches) inp.focus();
+  }
+  if (gated) {
+    document.documentElement.classList.add('gated');
+    // as soon as the page has a body, before anything of it is painted
+    if (document.body) gate();
+    else new MutationObserver(function (r, o) { if (document.body) { o.disconnect(); gate(); } }).observe(document.documentElement, { childList: true });
+  }
+
   window.NDU = {
     LANG: LANG, UI: UI, gloss: gloss, tx: tx, secT: secT, refLat: refLat, t: t, fmt: fmt, countAr: countAr, chNo: chNo, marked: marked, pct: pct, r2: r2, pct2: pct2, courseMeta: courseMeta, semMeta: semMeta, pick: pick, el: el, ICON: ICON, qs: qs,
     getJSON: getJSON, courses: courses, courseBySlug: courseBySlug,
     sb: function () { return sb; }, lib: lib, user: user, answers: answers, onSync: onSync, saveAnswer: saveAnswer, review: review, record: record, stats: stats,
     flags: flags, saveExam: saveExam, lastExam: lastExam,
-    header: header, footer: footer, localNote: localNote, authorEl: authorEl
+    header: header, footer: footer, localNote: localNote, authorEl: authorEl, whenOpen: whenOpen
   };
   document.addEventListener('DOMContentLoaded', function () { footer(); });
 })();
