@@ -871,6 +871,18 @@
      "shape": "portrait"
     },
     {
+     "key": "essence",
+     "ar": "عصارة القدرات العسكرية",
+     "en": "Each chapter in brief",
+     "dar": "خلاصة كل فصل من فصول الكراريس الثلاثة: قوة الجو والفضاء، والقوة البرية المشتركة، والقوة البحرية المشتركة. مرتبة بأرقام الفقرات، والتعريفات فيها بلفظ الكراس.",
+     "den": "A summary of each chapter of the three booklets: air and space forces, joint land forces and joint naval forces. Set out by paragraph number, with the definitions in the booklets’ own words.",
+     "href": "files/mc/essence.pdf",
+     "thumb": "assets/img/mc-thumb-essence.webp",
+     "pages": 30,
+     "mb": 1.4,
+     "shape": "landscape"
+    },
+    {
      "key": "maps",
      "ar": "الخرائط الذهنية",
      "en": "Mind maps",
