@@ -11,14 +11,22 @@
   "date": "2027-01-05",
   "dateH": "27/07/1448",
   "w": 20,
+  "from": "07:30",
+  "to": "09:10",
+  "entry": "07:10",
+  "place": {
+   "ar": "القاعات الدراسية",
+   "en": "The study halls"
+  },
   "scope": {
    "ar": "الوحدات ٣ و٤ و٥: قوة الجو والفضاء، والقوة البرية المشتركة، والقوة البحرية المشتركة",
    "en": "Units 3, 4 and 5: air and space forces, joint land forces and joint naval forces"
   },
   "src": {
-   "ar": "إشعار موعد اختبار المقرر",
-   "en": "The course exam date notice"
-  }
+   "ar": "البرنامج الأسبوعي للأسبوع ٢٠ (الفصل الأكاديمي الثالث)",
+   "en": "Week 20 weekly programme (academic semester 3)"
+  },
+  "rev": 1
  },
  "assessment": [
   {

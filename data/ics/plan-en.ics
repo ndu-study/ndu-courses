@@ -150,18 +150,26 @@ END:VEVENT
 BEGIN:VEVENT
 UID:mc-exam-20270105@ndu-courses
 DTSTAMP:20261208T000000Z
-DTSTART;VALUE=DATE:20270105
-DTEND;VALUE=DATE:20270106
-TRANSP:TRANSPARENT
+SEQUENCE:1
+DTSTART:20270105T043000Z
+DTEND:20270105T061000Z
 SUMMARY:Military Capabilities in Joint Operations exam
-DESCRIPTION:Time and place to be announced.\nCovers Units 3\, 4 and 5: air 
- and space forces\, joint land forces and joint naval forces.\nSource: The 
- course exam date notice.\nFrom the Course Library\, Master of Military Sci
- ences\, Course 53.
+LOCATION:The study halls
+DESCRIPTION:07:30–09:10 am\, The study halls. Be in the hall by 07:10.\nC
+ overs Units 3\, 4 and 5: air and space forces\, joint land forces and join
+ t naval forces.\nSource: Week 20 weekly programme (academic semester 3).\n
+ From the Course Library\, Master of Military Sciences\, Course 53.
 BEGIN:VALARM
 ACTION:DISPLAY
-TRIGGER:-PT3H
-DESCRIPTION:Tomorrow: Military Capabilities in Joint Operations exam.
+TRIGGER:-PT10H30M
+DESCRIPTION:Tomorrow: Military Capabilities in Joint Operations exam at 07:
+ 30 am\; be in the hall by 07:10.
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H20M
+DESCRIPTION:Military Capabilities in Joint Operations exam: be in the hall 
+ by 07:10.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT

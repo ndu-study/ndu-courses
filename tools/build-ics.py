@@ -9,7 +9,9 @@ It writes, in Arabic (-ar) and English (-en; the French site uses English):
   data/ics/<course>-exam-<lang>.ics  one event per course exam, with two reminders: the evening before at 21:00
                                      and one hour before the latest entry time. An exam whose time is not known
                                      yet (no "from") is an all-day event with the evening reminder only; rerun
-                                     this once the time is added.
+                                     this once the time is added, with "rev": 1 in the exam block (2 for the next
+                                     change of its date, time or place, and so on). It is written as SEQUENCE, by
+                                     which a calendar that already holds the event knows this file is newer.
   data/ics/plan-<lang>.ics           every key date of the academic plan, plus the course exams. A phone that
                                      subscribes to it (webcal://) picks up later changes by itself.
 
@@ -71,6 +73,8 @@ def calendar(name, events, stamp, refresh=False):
         lines += ['REFRESH-INTERVAL;VALUE=DURATION:PT12H', 'X-PUBLISHED-TTL:PT12H']
     for e in events:
         lines += ['BEGIN:VEVENT', 'UID:' + e['uid'], 'DTSTAMP:' + stamp]
+        if e.get('seq'):
+            lines.append('SEQUENCE:%d' % e['seq'])
         if 'start' in e:
             lines += ['DTSTART:' + e['start'], 'DTEND:' + e['end']]
         else:
@@ -105,7 +109,7 @@ def exam_event(course, X, lang):
                     + '\nSource: ' + X['src']['en'] + '.\nFrom the Course Library, Master of Military Sciences, Course 53.')
             alarms = [('-PT3H', 'Tomorrow: ' + title + '.')]
         return {'uid': '%s-exam-%s@ndu-courses' % (course['slug'], day(X['date'])), 'day': day(X['date']),
-                'dayEnd': day(X['date'], 1), 'title': title, 'desc': desc, 'alarms': alarms}
+                'dayEnd': day(X['date'], 1), 'title': title, 'desc': desc, 'alarms': alarms, 'seq': X.get('rev')}
     place = X['place']['ar' if ar else 'en']
     start = minutes(X['from'])
     # the evening before at 21:00, and one hour before the latest entry time
@@ -122,7 +126,7 @@ def exam_event(course, X, lang):
         alarms = [('-PT%dH%02dM' % divmod(eve, 60), 'Tomorrow: ' + title + ' at ' + X['from'] + ' am; be in the hall by ' + X['entry'] + '.'),
                   ('-PT%dH%02dM' % divmod(early, 60), title + ': be in the hall by ' + X['entry'] + '.')]
     return {'uid': '%s-exam-%s@ndu-courses' % (course['slug'], day(X['date'])), 'start': utc(X['date'], X['from']),
-            'end': utc(X['date'], X['to']), 'title': title, 'place': place, 'desc': desc, 'alarms': alarms}
+            'end': utc(X['date'], X['to']), 'title': title, 'place': place, 'desc': desc, 'alarms': alarms, 'seq': X.get('rev')}
 
 
 def main():
